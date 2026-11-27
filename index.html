@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudo Comparativo de Viscosidade em Misturas PG 76-22 e PG 76-28</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Tipografia e suavização visual padrão */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Cabeçalho principal com seletor de cenário climático -->
+    <header class="bg-emerald-950/90 border border-emerald-800/60 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-lg">
+      <div class="space-y-1">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-800/70 text-emerald-200">
+          Mecânica dos Fluidos · Ligantes Asfálticos
+        </span>
+        <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Estudo Comparativo de Viscosidade em Misturas PG 76-22 e PG 76-28
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-200/85">
+          Bases PG 76-22 e PG 76-28, cálculos e estimativas das proporções 50/50 a 80/20 com foco em viscosidade.
+        </p>
+      </div>
+
+      <div class="w-full sm:w-auto bg-slate-900/80 border border-emerald-800/50 rounded-xl p-3 flex flex-col gap-2 shrink-0">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+          Cenário térmico / regional
+        </span>
+        <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Cenário térmico">
+          <button type="button" onclick="setScenario('equilibrio')" id="btn-equilibrio" class="scenario-btn px-2.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition">
+            Equilíbrio
+          </button>
+          <button type="button" onclick="setScenario('quente')" id="btn-quente" class="scenario-btn px-2.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            Quente
+          </button>
+          <button type="button" onclick="setScenario('frio')" id="btn-frio" class="scenario-btn px-2.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            Frio
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Identificação do desenvolvedor e alunos -->
+    <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 flex flex-col gap-2.5 text-xs sm:text-sm">
+      <div class="text-slate-200">
+        <strong class="text-emerald-300">Desenvolvido por:</strong> Gustavo Fernandes | 112601
+      </div>
+      <div class="text-slate-300 flex flex-wrap items-center gap-2">
+        <strong class="text-cyan-300">Alunos:</strong>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Davi Puzio | 154447</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Gabriela Rocha | 154453</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Gustavo Fernandes | 112601</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Letícia Dagostim | 144354</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Luan Baldissera | 146337</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Luiz Mário | 111832</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Samuel Sabino | 157164</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-white">Thais Pocomaier | 146905</span>
+      </div>
+    </div>
+
+    <!-- Aviso de metodologia e estimativas -->
+    <div class="bg-amber-950/40 border border-amber-700/50 rounded-xl p-4 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+      <strong class="font-semibold text-amber-300">Critério de cálculo e estimativas:</strong>
+      As referências oficiais são as bases <strong class="text-white">PG 76-22</strong> e <strong class="text-white">PG 76-28</strong> (com viscosidades das bases ensaiadas pela <strong class="text-cyan-300">UFSM</strong>).
+      Para as misturas <strong class="text-white">50/50</strong>, <strong class="text-white">60/40</strong>, <strong class="text-white">70/30</strong> e <strong class="text-white">80/20</strong> (fração PG 76-28 / PG 76-22), aplica-se média ponderada em massa. Onde havia lacunas (como penetração a 25 °C e viscosidades intermediárias), aplicam-se estimativas ancoradas nas próprias bases PG 76-22 e PG 76-28.
+    </div>
+
+    <!-- Navegação por abas -->
+    <nav class="flex flex-wrap gap-2 border-b border-slate-800 pb-3" aria-label="Seções do painel">
+      <button type="button" onclick="switchTab('resumo')" id="tab-resumo" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition">
+        Resumo do Estudo (Viscosidade)
+      </button>
+      <button type="button" onclick="switchTab('calculos')" id="tab-calculos" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+        Tabela e Cálculos das Proporções
+      </button>
+      <button type="button" onclick="switchTab('grafico')" id="tab-grafico" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+        Curva de Viscosidade e Simulador
+      </button>
+      <button type="button" onclick="switchTab('movimento')" id="tab-movimento" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+        Ensaios em Movimento
+      </button>
+      <button type="button" onclick="switchTab('fontes')" id="tab-fontes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+        Fontes e Explicação dos Cálculos
+      </button>
+    </nav>
+
+    <!-- ABA 1: RESUMO -->
+    <section id="panel-resumo" class="tab-panel space-y-6">
+      <div id="scenarioBanner" class="bg-slate-900 border border-emerald-700/50 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span id="scenarioTag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300">Recomendação Geral · Equilíbrio</span>
+            <h2 id="scenarioTitle" class="text-lg sm:text-2xl font-bold text-white">Proporção ideal: 60/40 (60% PG 76-28 + 40% PG 76-22)</h2>
+            <p id="scenarioDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">Equilibra viscosidade Brookfield (1739,13 cP a 135 °C, 821,67 cP a 150 °C e 304,17 cP a 177 °C), ponto de amolecimento (69,66 °C) e retorno elástico (78,60%), evitando excesso de consistência ou perda de resistência a quente.</p>
+          </div>
+          <div id="scenarioMetrics" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 min-w-[210px] shrink-0">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Viscosidade 60/40</div>
+            <div class="mt-1 text-sm font-semibold text-emerald-300">135 °C: 1739,13 cP</div>
+            <div class="text-sm font-semibold text-cyan-300">150 °C: 821,67 cP</div>
+            <div class="text-sm font-semibold text-amber-300">177 °C: 304,17 cP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">Diferenças entre PG 76-22, PG 76-28 e as proporções</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <li>
+              <strong class="text-emerald-300">PG 76-22:</strong> menor viscosidade Brookfield (1491,33 cP a 135 °C; 741,67 cP a 150 °C; 291,67 cP a 177 °C), amolecimento de 68,40 °C e retorno elástico de 78,00%. Favorece fluidez e menor esforço térmico/mecânico.
+            </li>
+            <li>
+              <strong class="text-cyan-300">PG 76-28:</strong> maior viscosidade Brookfield (1904,33 cP a 135 °C; 875,00 cP a 150 °C; 312,50 cP a 177 °C), amolecimento de 70,50 °C e retorno elástico de 79,00%. Oferece maior resistência a altas temperaturas e recuperação elástica.
+            </li>
+            <li>
+              <strong class="text-amber-300">Efeito de 50/50 até 80/20:</strong> aumentar o teor de PG 76-28 eleva de forma contínua a viscosidade a 135 °C (1697,83 cP a 1821,73 cP), a 150 °C (808,34 cP a 848,33 cP) e a 177 °C (302,09 cP a 308,33 cP), além do ponto de amolecimento (69,45 °C a 70,08 °C) e do retorno elástico (78,50% a 78,80%).
+            </li>
+          </ul>
+        </article>
+
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">Ideal para regiões quentes e regiões frias</h3>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40">
+              <div class="font-bold text-rose-300">Regiões quentes → Ideal: 70/30 ou 80/20</div>
+              <p class="mt-1">
+                Reduz o risco de deformação permanente e trilha de roda em temperaturas elevadas por apresentar maior viscosidade (até 1821,73 cP a 135 °C e 848,33 cP a 150 °C na 80/20), maior ponto de amolecimento (69,87 °C / 70,08 °C) e maior retorno elástico (78,70% / 78,80%).
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-800/40">
+              <div class="font-bold text-sky-300">Regiões frias → Ideal: 50/50 ou 60/40</div>
+              <p class="mt-1">
+                Minimiza excesso de rigidez e facilita a trabalhabilidade/escoamento. A <strong>50/50</strong> oferece a menor viscosidade entre as misturas (1697,83 cP a 135 °C; 808,34 cP a 150 °C; 302,09 cP a 177 °C), menor ponto de amolecimento relativo (69,45 °C) e maior penetração estimada (40,00 × 0,1 mm); a <strong>60/40</strong> mantém equilíbrio com boa recuperação elástica.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 2: TABELA E CÁLCULOS -->
+    <section id="panel-calculos" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Tabela consolidada: bases PG e misturas</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Fórmula: <code class="text-emerald-300">Valor = w₁·(PG 76-28) + w₂·(PG 76-22)</code>. Penetração estimada via bases PG.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-950 text-slate-300 uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="py-3 px-3.5">Amostra / Mistura</th>
+                <th class="py-3 px-3.5">Penetração Est. (0,1 mm)</th>
+                <th class="py-3 px-3.5">Amolecimento (°C)</th>
+                <th class="py-3 px-3.5">Retorno Elástico (%)</th>
+                <th class="py-3 px-3.5">Brookfield 135 °C (cP)</th>
+                <th class="py-3 px-3.5">Brookfield 150 °C (cP)</th>
+                <th class="py-3 px-3.5">Brookfield 177 °C (cP)</th>
+                <th class="py-3 px-3.5">Gráfico</th>
+              </tr>
+            </thead>
+            <tbody id="consolidatedTableBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="memoryCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ABA 3: GRÁFICO E SIMULADOR -->
+    <section id="panel-grafico" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Curva de Viscosidade Brookfield e Estimativa Térmica</h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Selecione uma amostra ou ajuste a fração de PG 76-28 e a temperatura (°C) para estimar a viscosidade.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center bg-slate-950 border border-slate-800 rounded-lg p-1 text-xs">
+              <button type="button" onclick="setViscMethod('astm')" id="method-astm" class="px-2.5 py-1 rounded-md font-semibold bg-cyan-600 text-white transition">
+                ASTM D2493
+              </button>
+              <button type="button" onclick="setViscMethod('arrhenius')" id="method-arrhenius" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:bg-slate-800 transition">
+                Arrhenius
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="sampleQuickButtons"></div>
+          </div>
+        </div>
+
+        <div class="w-full h-72 sm:h-80 bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <canvas id="viscCanvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
+            <label for="pg28Slider" class="block text-xs font-semibold text-slate-300">
+              Fração de PG 76-28: <span id="pg28Label" class="text-emerald-400 font-bold">60%</span>
+              <span class="text-slate-500"> (PG 76-22: <span id="pg22Label">40%</span>)</span>
+            </label>
+            <input id="pg28Slider" type="range" min="0" max="100" step="5" value="60" oninput="updateCustomSim()" class="w-full accent-emerald-500 cursor-pointer">
+          </div>
+
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
+            <label for="tempInput" class="block text-xs font-semibold text-slate-300">
+              Temperatura alvo (120 °C a 190 °C): <span id="tempLabel" class="text-cyan-400 font-bold">150 °C</span>
+            </label>
+            <input id="tempInput" type="range" min="120" max="190" step="1" value="150" oninput="updateCustomSim()" class="w-full accent-cyan-400 cursor-pointer">
+          </div>
+
+          <div class="bg-emerald-950/35 border border-emerald-700/40 rounded-xl p-4 flex flex-col justify-center space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-emerald-300">
+                Viscosidade Estimada (<span id="methodBadge">ASTM D2493</span>)
+              </span>
+              <span id="simViscClass" class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">Aceitável / Equilibrado</span>
+            </div>
+            <div id="simResult" class="text-xl sm:text-2xl font-extrabold text-white">850,38 cP</div>
+            <div id="simMeta" class="text-xs font-medium text-emerald-200">Mistura 60/40 a 150 °C · Amolecimento est.: 69,66 °C</div>
+            <div id="simViscNote" class="text-xs text-slate-300 leading-snug">Faixa intermediária com bom equilíbrio entre fluidez e resistência térmica.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: ENSAIOS EM MOVIMENTO -->
+    <section id="panel-movimento" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-white">Viscosímetro Brookfield (Rotação em Loop)</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">GIF Contínuo</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Representa o spindle girando no ligante aquecido a 135 °C, 150 °C e 177 °C para medir a viscosidade rotacional (cP).
+          </p>
+          <div class="w-full h-52 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+            <canvas id="brookfieldAnimCanvas" class="w-full h-full block"></canvas>
+          </div>
+        </article>
+
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-white">Ponto de Amolecimento — Anel e Bola (Loop)</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleSofteningPause()" id="btn-pause-softening" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition">
+                Pausar
+              </button>
+              <button type="button" onclick="resetSofteningCycle()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                Reiniciar
+              </button>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">GIF Contínuo</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Cada proporção e base pura tem seu conjunto anel + bola lado a lado; as linhas tracejadas marcam a cota de amolecimento durante o aquecimento, com o ligante escorrendo junto com a bola.
+          </p>
+          <div class="w-full h-72 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+            <canvas id="softeningAnimCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <div id="softeningRatioList" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1 text-xs"></div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-white">Penetração a 25 °C — Agulha (Loop)</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">GIF Contínuo</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Comparação animada da profundidade de penetração da agulha (em 0,1 mm) nas bases puras e misturas 50/50 a 80/20 a 25 °C durante 5 s.
+          </p>
+          <div class="w-full h-64 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+            <canvas id="penetrationAnimCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" onclick="togglePenetrationPause()" id="btn-pause-penetration" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 transition">
+              Pausar
+            </button>
+            <button type="button" onclick="resetPenetrationCycle()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 transition">
+              Reiniciar
+            </button>
+            <input id="penetrationScrub" type="range" min="0" max="1000" step="1" value="0" oninput="scrubPenetration(this.value)" class="flex-1 min-w-[140px] h-1.5 accent-teal-400 bg-slate-800 rounded-lg cursor-pointer">
+            <span id="penetrationReadout" class="text-xs font-medium text-slate-300 whitespace-nowrap">t = 0,0 s · agulha de 100 g · 25 °C</span>
+          </div>
+        </article>
+
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-white">Recuperação Elástica (Loop)</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300">GIF Contínuo</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Exibe o corpo de prova esticando até a ruptura/corte, o alongamento/deformação atingido e o retorno elástico percentual de cada amostra.
+          </p>
+          <div class="w-full h-64 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+            <canvas id="elasticAnimCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" onclick="toggleElasticPause()" id="btn-pause-elastic" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 transition">
+              Pausar
+            </button>
+            <button type="button" onclick="resetElasticCycle()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 transition">
+              Reiniciar
+            </button>
+            <input id="elasticScrub" type="range" min="0" max="1000" step="1" value="0" oninput="scrubElastic(this.value)" class="flex-1 min-w-[140px] h-1.5 accent-teal-400 bg-slate-800 rounded-lg cursor-pointer">
+            <span id="elasticReadout" class="text-xs font-medium text-slate-300 whitespace-nowrap">Esticando · 25 °C</span>
+          </div>
+        </article>
+      </div>
+
+      <article class="bg-slate-900 border border-emerald-800/40 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Simulação em Loop por Proporção (50/50 · 60/40 · 70/30 · 80/20)</h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Cada card mostra a composição de PG 76-28 (azul) e PG 76-22 (verde) e o comportamento do fluxo/viscosidade em movimento contínuo.
+            </p>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 self-start sm:self-auto">
+            4 Proporções em Movimento
+          </span>
+        </div>
+        <div id="ratioMotionGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </article>
+    </section>
+
+    <!-- ABA 5: FONTES E EXPLICAÇÃO DOS CÁLCULOS -->
+    <section id="panel-fontes" class="tab-panel hidden space-y-6">
+      <article class="bg-slate-900 border border-emerald-800/50 rounded-2xl p-5 space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-white">0. O que são PG 76-22 e PG 76-28, do que são feitos e qual a diferença?</h3>
+        <div class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p>
+            <strong class="text-cyan-300">PG</strong> significa <em>Performance Grade</em> (Grau de Desempenho), classificação que agrupa ligantes asfálticos conforme a faixa de temperatura de serviço do pavimento. O número positivo (<strong class="text-white">76</strong>) indica a temperatura máxima média de projeto do pavimento (76 °C, associada à resistência contra deformações permanentes/trilha de roda), e o número negativo (<strong class="text-white">-22</strong> ou <strong class="text-white">-28</strong>) indica a temperatura mínima de projeto.
+          </p>
+          <p>
+            <strong class="text-emerald-300">Do que são feitos:</strong> partem de um <strong class="text-white">CAP</strong> (Cimento Asfáltico de Petróleo) e recebem modificação/aditivação — tipicamente com polímeros elastoméricos como o <strong class="text-amber-300">SBS (Estireno-Butadieno-Estireno)</strong> — para elevar a resistência a altas temperaturas e ampliar o desempenho em temperaturas baixas. O <strong class="text-amber-300">SBS</strong> é um copolímero em bloco termoplástico cujos blocos rígidos de poliestireno dão consistência e resistência mecânica a quente, enquanto o bloco central flexível de polibutadieno garante elasticidade e tenacidade no frio.
+          </p>
+          <p>
+            <strong class="text-amber-300">Diferença prática entre PG 76-22 e PG 76-28:</strong> ambos atendem até 76 °C no limite superior, mas o <strong class="text-cyan-300">PG 76-28</strong> estende a atuação para temperaturas mais baixas em 6 °C (-28 °C vs. -22 °C) e apresenta maior viscosidade Brookfield (1904,33 cP vs. 1491,33 cP a 135 °C), maior ponto de amolecimento (70,50 °C vs. 68,40 °C) e maior retorno elástico (79,00% vs. 78,00%), ao passo que o <strong class="text-emerald-300">PG 76-22</strong> tem menor penetração-resistência (maior penetração estimada: 42,00 vs. 38,00 × 0,1 mm) e menor viscosidade relativa.
+          </p>
+        </div>
+      </article>
+
+      <article class="bg-slate-900 border border-amber-700/40 rounded-2xl p-5 space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-white">Por que isso acontece nos ensaios? (PG 76-22, PG 76-28 e Misturas 50/50 a 80/20)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-amber-300">Por que o PG 76-28 tem penetração menor (38,00 vs. 42,00 × 0,1 mm), amolecimento maior (70,50 °C vs. 68,40 °C) e retorno elástico maior (79,00% vs. 78,00%) que o PG 76-22?</div>
+            <p>
+              Na engenharia de ligantes modificados, atingir um limite inferior mais frio (<strong>-28 °C</strong> em vez de <strong>-22 °C</strong>) mantendo o mesmo limite superior (<strong>76 °C</strong>) exige ajuste na formulação — tipicamente com maior teor ou arranjo mais estruturado de polímero elastomérico (como o <strong>SBS</strong>) e/ou base/aditivação adequada. A rede polimérica forma uma malha tridimensional no CAP que aumenta a coesão, a elasticidade e a resistência à penetração da agulha a 25 °C (por isso a agulha afunda menos no <strong>PG 76-28</strong> e no <strong>80/20</strong> do que no <strong>PG 76-22</strong> e no <strong>50/50</strong>), além de exigir mais temperatura para amolecer e aumentar a recuperação após o estiramento.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-sky-300">Por que a agulha penetra mais no 50/50 (40,00) do que no 80/20 (38,80) — e mais no PG 76-22 (42,00) do que no PG 76-28 (38,00)?</div>
+            <p>
+              Porque a penetração a 25 °C mede quantos décimos de milímetro (<code>0,1 mm</code>) a agulha de 100 g avança em 5 s. Quanto maior a rigidez/coesão estrutural conferida pela formulação/polímero do <strong>PG 76-28</strong>, maior a resistência ao avanço da agulha — logo, o <strong>PG 76-28</strong> puro (38,00) e a mistura <strong>80/20</strong> (38,80) registram penetração menor que o <strong>PG 76-22</strong> puro (42,00) e a mistura <strong>50/50</strong> (40,00).
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-emerald-300">Por que a viscosidade Brookfield sobe do 50/50 para o 80/20 e cai de 135 °C para 177 °C?</div>
+            <p>
+              O polímero (como o <strong>SBS</strong>) absorve frações leves do asfalto e forma uma rede/interação intermolecular que aumenta o atrito interno ao cisalhamento — por isso o <strong>PG 76-28</strong> (1904,33 cP a 135 °C) tem viscosidade maior que o <strong>PG 76-22</strong> (1491,33 cP a 135 °C), elevando a mistura do <strong>50/50</strong> (1697,83 cP) ao <strong>80/20</strong> (1821,73 cP). Já quando a temperatura sobe (135 °C → 150 °C → 177 °C), a energia térmica afrouxa as interações intermoleculares e amolece os domínios termoplásticos, reduzindo drasticamente a viscosidade em todas as amostras.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-purple-300">Por que o ponto de amolecimento do 80/20 (70,08 °C) é maior que o do 50/50 (69,45 °C) e o que ocorre na Recuperação Elástica?</div>
+            <p>
+              O maior teor de <strong>PG 76-28</strong> (80% vs. 50%) reforça a rede estrutural resistente ao calor, elevando o ponto de amolecimento de <strong>69,45 °C</strong> (50/50) para <strong>70,08 °C</strong> (80/20). Na <strong>Recuperação Elástica</strong>, após o estiramento e a ruptura/corte, o retorno elástico segue a média ponderada entre <strong>PG 76-28</strong> (79,00%) e <strong>PG 76-22</strong> (78,00%), indo de <strong>78,50%</strong> (50/50) a <strong>78,80%</strong> (80/20), enquanto a parte restante permanece como deformação residual.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">1. Bases de Referência e Fontes do Estudo</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
+            <li>
+              <strong class="text-white">Viscosidades das bases PG 76-28 e PG 76-22 (Fonte: UFSM):</strong> valores de viscosidade rotacional Brookfield obtidos a partir de ensaios da <strong class="text-cyan-300">UFSM (Universidade Federal de Santa Maria)</strong>.
+            </li>
+            <li>
+              <strong class="text-white">Dados base PG 76-22 (UFSM):</strong> Brookfield a 135 °C = <code>1491,33 cP</code>; 150 °C = <code>741,67 cP</code>; 177 °C = <code>291,67 cP</code>; ponto de amolecimento = <code>68,40 °C</code>; retorno elástico = <code>78,00%</code>; penetração estimada de referência = <code>42,00 (0,1 mm)</code>.
+            </li>
+            <li>
+              <strong class="text-white">Dados base PG 76-28 (UFSM):</strong> Brookfield a 135 °C = <code>1904,33 cP</code>; 150 °C = <code>875,00 cP</code>; 177 °C = <code>312,50 cP</code>; ponto de amolecimento = <code>70,50 °C</code>; retorno elástico = <code>79,00%</code>; penetração estimada de referência = <code>38,00 (0,1 mm)</code>.
+            </li>
+          </ul>
+        </article>
+
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">2. Como Cada Cálculo Foi Feito</h3>
+          <div class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p>
+              <strong>Média ponderada para as misturas (50/50, 60/40, 70/30 e 80/20):</strong> seja <code class="text-emerald-300">w₁</code> a fração de <strong>PG 76-28</strong> (0,50; 0,60; 0,70; 0,80) e <code class="text-emerald-300">w₂ = 1 - w₁</code> a fração de <strong>PG 76-22</strong>:
+            </p>
+            <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-amber-200">
+              Valor_mistura = w₁ · Valor_(PG 76-28) + w₂ · Valor_(PG 76-22)
+            </div>
+            <p>
+              <strong>Exemplo — Mistura 60/40 (w₁ = 0,60; w₂ = 0,40):</strong> Brookfield 135 °C = <code>1739,13 cP</code>; 150 °C = <code>821,67 cP</code>; 177 °C = <code>304,17 cP</code>; ponto de amolecimento = <code>69,66 °C</code>; retorno elástico = <code>78,60%</code>; penetração estimada = <code>39,60 (0,1 mm)</code>.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="bg-slate-900 border border-purple-800/50 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">3. Diferença de Viscosidade: ASTM D2493 vs. Arrhenius</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <li>
+              <strong class="text-cyan-300">ASTM D2493 (duplo-logarítmico):</strong> ajusta uma reta entre <code class="text-white">log₁₀(log₁₀ η)</code> e <code class="text-white">log₁₀(T_K)</code>, padrão clássico em engenharia asfáltica para acompanhar a queda não linear da viscosidade com a temperatura.
+            </li>
+            <li>
+              <strong class="text-amber-300">Arrhenius (exponencial em 1/T_K):</strong> ajusta uma reta entre <code class="text-white">ln(η)</code> e <code class="text-white">1 / T_K</code>, associando a variação térmica à energia de ativação (<code class="text-white">E_a</code>) do fluxo.
+            </li>
+            <li>
+              <strong class="text-emerald-300">Diferença prática:</strong> ambos diminuem a viscosidade quando a temperatura sobe, mas diferem levemente na curvatura quando a temperatura alvo se afasta dos pontos ensaiados (135 °C, 150 °C e 177 °C).
+            </li>
+          </ul>
+        </article>
+
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">4. O que Significa Cada Sigla</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
+            <li><strong class="text-cyan-300">PG:</strong> <em>Performance Grade</em> (Grau de Desempenho).</li>
+            <li><strong class="text-emerald-300">CAP:</strong> Cimento Asfáltico de Petróleo.</li>
+            <li><strong class="text-amber-300">SBS:</strong> Estireno-Butadieno-Estireno (copolímero elastomérico modificador).</li>
+            <li><strong class="text-white">cP:</strong> centipoise (<code class="text-slate-200">1 cP = 1 mPa·s</code>).</li>
+            <li><strong class="text-white">ASTM:</strong> <em>American Society for Testing and Materials</em> (norma ASTM D2493).</li>
+            <li><strong class="text-cyan-300">UFSM:</strong> Universidade Federal de Santa Maria.</li>
+            <li><strong class="text-amber-300">w₁ e w₂:</strong> frações mássicas de PG 76-28 e PG 76-22.</li>
+            <li><strong class="text-white">T_K e T_°C:</strong> temperatura em Kelvin (<code class="text-slate-200">T_°C + 273,15</code>) e graus Celsius.</li>
+            <li><strong class="text-white">E_a e R:</strong> energia de ativação e constante universal dos gases (Arrhenius).</li>
+            <li><strong class="text-white">GIF:</strong> referência visual às animações contínuas em loop.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Bases de referência (viscosidades Brookfield da UFSM)
+    const PG_BASES = {
+      pg22: {
+        id: 'pg22',
+        name: 'PG 76-22 (Base)',
+        w28: 0,
+        penEst: 42.0,
+        softening: 68.4,
+        elastic: 78.0,
+        v135: 1491.33,
+        v150: 741.67,
+        v177: 291.67
+      },
+      pg28: {
+        id: 'pg28',
+        name: 'PG 76-28 (Base)',
+        w28: 1,
+        penEst: 38.0,
+        softening: 70.5,
+        elastic: 79.0,
+        v135: 1904.33,
+        v150: 875.00,
+        v177: 312.50
+      }
+    };
+
+    const RATIOS = [0.5, 0.6, 0.7, 0.8];
+
+    function calcMix(w28) {
+      const w22 = +(1 - w28).toFixed(2);
+      const p28 = Math.round(w28 * 100);
+      const p22 = 100 - p28;
+      const lerp = (a, b) => +(w28 * a + w22 * b).toFixed(2);
+      return {
+        id: `${p28}/${p22}`,
+        name: `Mistura ${p28}/${p22}`,
+        w28,
+        w22,
+        p28,
+        p22,
+        penEst: lerp(PG_BASES.pg28.penEst, PG_BASES.pg22.penEst),
+        softening: lerp(PG_BASES.pg28.softening, PG_BASES.pg22.softening),
+        elastic: lerp(PG_BASES.pg28.elastic, PG_BASES.pg22.elastic),
+        v135: lerp(PG_BASES.pg28.v135, PG_BASES.pg22.v135),
+        v150: lerp(PG_BASES.pg28.v150, PG_BASES.pg22.v150),
+        v177: lerp(PG_BASES.pg28.v177, PG_BASES.pg22.v177)
+      };
+    }
+
+    const MIXES = RATIOS.map(calcMix);
+    const ALL_SAMPLES = [PG_BASES.pg22, ...MIXES, PG_BASES.pg28];
+
+    let viscMethod = 'astm';
+    let selectedSample = MIXES[1];
+    let customTempC = 150;
+    let softeningPaused = false;
+    let softeningSimTime = 0;
+    let penetrationPaused = false;
+    let penetrationSimTime = 0;
+    let elasticPaused = false;
+    let elasticSimTime = 0;
+    let lastMotionTickMs = null;
+
+    function formatPt(num) {
+      return Number(num).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function setScenario(mode) {
+      const configs = {
+        equilibrio: {
+          btnId: 'btn-equilibrio',
+          tag: 'Recomendação Geral · Equilíbrio',
+          title: 'Proporção ideal: 60/40 (60% PG 76-28 + 40% PG 76-22)',
+          desc: 'Equilibra viscosidade Brookfield (1739,13 cP a 135 °C, 821,67 cP a 150 °C e 304,17 cP a 177 °C), ponto de amolecimento (69,66 °C) e retorno elástico (78,60%), evitando excesso de consistência ou perda de resistência a quente.',
+          metricsTitle: 'Viscosidade 60/40',
+          v135: '135 °C: 1739,13 cP',
+          v150: '150 °C: 821,67 cP',
+          v177: '177 °C: 304,17 cP'
+        },
+        quente: {
+          btnId: 'btn-quente',
+          tag: 'Regiões Quentes · Maior Resistência Térmica',
+          title: 'Ideal para regiões quentes: 70/30 ou 80/20',
+          desc: 'Maior fração de PG 76-28 aumenta a viscosidade (até 1821,73 cP a 135 °C e 848,33 cP a 150 °C na 80/20), eleva o ponto de amolecimento (69,87 °C / 70,08 °C) e reforça a resistência contra deformação permanente e trilha de roda no calor.',
+          metricsTitle: 'Viscosidade 80/20 (Quente)',
+          v135: '135 °C: 1821,73 cP',
+          v150: '150 °C: 848,33 cP',
+          v177: '177 °C: 308,33 cP'
+        },
+        frio: {
+          btnId: 'btn-frio',
+          tag: 'Regiões Frias · Maior Trabalhabilidade',
+          title: 'Ideal para regiões frias: 50/50 ou 60/40',
+          desc: 'Maior fração relativa de PG 76-22 reduz a viscosidade dentro do grupo de misturas (1697,83 cP a 135 °C e 808,34 cP a 150 °C na 50/50), evita rigidez excessiva e favorece fluidez; a 60/40 mantém equilíbrio com recuperação elástica.',
+          metricsTitle: 'Viscosidade 50/50 (Frio)',
+          v135: '135 °C: 1697,83 cP',
+          v150: '150 °C: 808,34 cP',
+          v177: '177 °C: 302,09 cP'
+        }
+      };
+
+      const cfg = configs[mode] || configs.equilibrio;
+      document.querySelectorAll('.scenario-btn').forEach((btn) => {
+        btn.className = 'scenario-btn px-2.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      });
+      const activeBtn = document.getElementById(cfg.btnId);
+      if (activeBtn) {
+        activeBtn.className = 'scenario-btn px-2.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition';
+      }
+
+      document.getElementById('scenarioTag').textContent = cfg.tag;
+      document.getElementById('scenarioTitle').textContent = cfg.title;
+      document.getElementById('scenarioDesc').textContent = cfg.desc;
+      document.getElementById('scenarioMetrics').innerHTML = `
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">${cfg.metricsTitle}</div>
+        <div class="mt-1 text-sm font-semibold text-emerald-300">${cfg.v135}</div>
+        <div class="text-sm font-semibold text-cyan-300">${cfg.v150}</div>
+        <div class="text-sm font-semibold text-amber-300">${cfg.v177}</div>
+      `;
+    }
+
+    function estimateViscAtTemp(sample, tempC) {
+      const pts = [
+        { t: 135 + 273.15, v: sample.v135 },
+        { t: 150 + 273.15, v: sample.v150 },
+        { t: 177 + 273.15, v: sample.v177 }
+      ];
+      const n = pts.length;
+      const xTargetK = tempC + 273.15;
+
+      if (viscMethod === 'arrhenius') {
+        const x = pts.map((p) => 1 / p.t);
+        const y = pts.map((p) => Math.log(Math.max(p.v, 1e-3)));
+        const meanX = x.reduce((s, v) => s + v, 0) / n;
+        const meanY = y.reduce((s, v) => s + v, 0) / n;
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) {
+          num += (x[i] - meanX) * (y[i] - meanY);
+          den += (x[i] - meanX) ** 2;
+        }
+        const slope = den !== 0 ? num / den : 0;
+        const intercept = meanY - slope * meanX;
+        return +Math.exp(intercept + slope * (1 / xTargetK)).toFixed(2);
+      }
+
+      const y = pts.map((p) => Math.log10(Math.log10(Math.max(p.v, 1.1))));
+      const x = pts.map((p) => Math.log10(p.t));
+      const meanX = x.reduce((s, v) => s + v, 0) / n;
+      const meanY = y.reduce((s, v) => s + v, 0) / n;
+      let num = 0, den = 0;
+      for (let i = 0; i < n; i++) {
+        num += (x[i] - meanX) * (y[i] - meanY);
+        den += (x[i] - meanX) ** 2;
+      }
+      const slope = den !== 0 ? num / den : 0;
+      const intercept = meanY - slope * meanX;
+      const yPred = intercept + slope * Math.log10(xTargetK);
+      return +Math.pow(10, Math.pow(10, yPred)).toFixed(2);
+    }
+
+    function setViscMethod(method) {
+      viscMethod = method === 'arrhenius' ? 'arrhenius' : 'astm';
+      document.getElementById('method-astm').className = viscMethod === 'astm'
+        ? 'px-2.5 py-1 rounded-md font-semibold bg-cyan-600 text-white transition'
+        : 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:bg-slate-800 transition';
+      document.getElementById('method-arrhenius').className = viscMethod === 'arrhenius'
+        ? 'px-2.5 py-1 rounded-md font-semibold bg-cyan-600 text-white transition'
+        : 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:bg-slate-800 transition';
+      document.getElementById('methodBadge').textContent = viscMethod === 'arrhenius' ? 'Arrhenius' : 'ASTM D2493';
+      updateCustomSim(false);
+      drawViscChart();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('consolidatedTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = ALL_SAMPLES.map((s) => {
+        const isBase = s.id === 'pg22' || s.id === 'pg28';
+        const rowBadge = isBase
+          ? `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Base</span>`
+          : `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300">${s.p28}% / ${s.p22}%</span>`;
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-3.5 font-semibold text-white whitespace-nowrap">${s.name}${rowBadge}</td>
+            <td class="py-3 px-3.5 text-slate-200">${formatPt(s.penEst)}</td>
+            <td class="py-3 px-3.5 text-slate-200">${formatPt(s.softening)}</td>
+            <td class="py-3 px-3.5 text-slate-200">${formatPt(s.elastic)}</td>
+            <td class="py-3 px-3.5 font-semibold text-emerald-300">${formatPt(s.v135)}</td>
+            <td class="py-3 px-3.5 font-semibold text-cyan-300">${formatPt(s.v150)}</td>
+            <td class="py-3 px-3.5 font-semibold text-amber-300">${formatPt(s.v177)}</td>
+            <td class="py-3 px-3.5">
+              <button type="button" onclick="selectAndPlot('${s.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+                Plotar
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMemoryCards() {
+      const container = document.getElementById('memoryCards');
+      if (!container) return;
+      container.innerHTML = MIXES.map((m) => `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-sm sm:text-base">${m.name}</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">
+              w₁=${m.w28.toFixed(2)} · w₂=${m.w22.toFixed(2)}
+            </span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+            <li><strong>Penetração est. (bases PG):</strong> ${m.w28.toFixed(2)}×38,0 + ${m.w22.toFixed(2)}×42,0 = <strong>${formatPt(m.penEst)} (0,1 mm)</strong></li>
+            <li><strong>Ponto de amolecimento:</strong> ${m.w28.toFixed(2)}×70,5 + ${m.w22.toFixed(2)}×68,4 = <strong>${formatPt(m.softening)} °C</strong></li>
+            <li><strong>Retorno elástico:</strong> ${m.w28.toFixed(2)}×79,0 + ${m.w22.toFixed(2)}×78,0 = <strong>${formatPt(m.elastic)}%</strong></li>
+            <li><strong>Brookfield 135 °C:</strong> ${m.w28.toFixed(2)}×1904,33 + ${m.w22.toFixed(2)}×1491,33 = <strong class="text-emerald-300">${formatPt(m.v135)} cP</strong></li>
+            <li><strong>Brookfield 150 °C:</strong> ${m.w28.toFixed(2)}×875,00 + ${m.w22.toFixed(2)}×741,67 = <strong class="text-cyan-300">${formatPt(m.v150)} cP</strong></li>
+            <li><strong>Brookfield 177 °C:</strong> ${m.w28.toFixed(2)}×312,50 + ${m.w22.toFixed(2)}×291,67 = <strong class="text-amber-300">${formatPt(m.v177)} cP</strong></li>
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderQuickButtons() {
+      const box = document.getElementById('sampleQuickButtons');
+      if (!box) return;
+      box.innerHTML = ALL_SAMPLES.map((s) => {
+        const active = selectedSample.id === s.id;
+        return `
+          <button type="button" onclick="selectAndPlot('${s.id}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              active ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }">
+            ${s.id === 'pg22' ? 'PG 76-22' : s.id === 'pg28' ? 'PG 76-28' : s.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAndPlot(id) {
+      const found = ALL_SAMPLES.find((x) => x.id === id);
+      if (found) {
+        selectedSample = found;
+        document.getElementById('pg28Slider').value = String(Math.round(found.w28 * 100));
+        document.getElementById('tempInput').value = '150';
+        customTempC = 150;
+      }
+      switchTab('grafico');
+      renderQuickButtons();
+      updateCustomSim(false);
+      drawViscChart();
+    }
+
+    function drawViscChart() {
+      const canvas = document.getElementById('viscCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(280, Math.floor(rect.width));
+      const h = Math.max(200, Math.floor(rect.height));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { top: 28, right: 24, bottom: 38, left: 62 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const temps = [135, 150, 177];
+      const vals = [selectedSample.v135, selectedSample.v150, selectedSample.v177];
+      const estAtTarget = estimateViscAtTemp(selectedSample, customTempC);
+
+      const tMin = 120;
+      const tMax = 190;
+      const curveSamples = [];
+      for (let t = tMin; t <= tMax; t += 1) {
+        curveSamples.push({ t, v: estimateViscAtTemp(selectedSample, t) });
+      }
+
+      const maxVal = Math.max(...vals, estAtTarget, ...curveSamples.map((c) => c.v), 2000) * 1.1;
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const ratio = i / 4;
+        const y = pad.top + plotH * (1 - ratio);
+        const labelVal = Math.round(maxVal * ratio);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+        ctx.fillText(`${labelVal} cP`, pad.left - 8, y + 4);
+      }
+
+      const xFromTemp = (t) => pad.left + ((Math.max(tMin, Math.min(tMax, t)) - tMin) / (tMax - tMin)) * plotW;
+      const yFromVal = (v) => pad.top + plotH * (1 - Math.min(v, maxVal) / maxVal);
+
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      curveSamples.forEach((pt, idx) => {
+        const px = xFromTemp(pt.t);
+        const py = yFromVal(pt.v);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      const coords = temps.map((t, idx) => ({
+        x: xFromTemp(t),
+        y: yFromVal(vals[idx]),
+        t,
+        v: vals[idx]
+      }));
+
+      ctx.textAlign = 'center';
+      coords.forEach((pt) => {
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText(`${formatPt(pt.v)} cP`, pt.x, pt.y - 10);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText(`${pt.t} °C`, pt.x, pad.top + plotH + 22);
+      });
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      const methodLabel = viscMethod === 'arrhenius' ? 'Arrhenius' : 'ASTM D2493';
+      ctx.fillText(`Amostra: ${selectedSample.name} · Método: ${methodLabel} · Alvo: ${customTempC} °C`, pad.left, 16);
+
+      const xTarget = xFromTemp(customTempC);
+      const yTarget = yFromVal(estAtTarget);
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xTarget, pad.top);
+      ctx.lineTo(xTarget, pad.top + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(xTarget, yTarget, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${customTempC} °C: ${formatPt(estAtTarget)} cP`, xTarget, Math.max(pad.top + 12, yTarget - 14));
+
+      ctx.restore();
+    }
+
+    function updateCustomSim(syncCurve = true) {
+      const slider = document.getElementById('pg28Slider');
+      const tempSlider = document.getElementById('tempInput');
+      if (!slider || !tempSlider) return;
+
+      const p28 = Number(slider.value);
+      const p22 = 100 - p28;
+      const tempC = Number(tempSlider.value);
+      customTempC = tempC;
+
+      document.getElementById('pg28Label').textContent = `${p28}%`;
+      document.getElementById('pg22Label').textContent = `${p22}%`;
+      document.getElementById('tempLabel').textContent = `${tempC} °C`;
+
+      const mix = calcMix(p28 / 100);
+      const customRatioName = `Mistura ${p28}/${p22}`;
+      if (syncCurve) {
+        const presetMatch = ALL_SAMPLES.find((s) => Math.round(s.w28 * 100) === p28);
+        selectedSample = presetMatch
+          ? { ...presetMatch, name: `${customRatioName} (${presetMatch.id === 'pg22' ? 'PG 76-22' : presetMatch.id === 'pg28' ? 'PG 76-28' : presetMatch.id})` }
+          : { ...mix, name: customRatioName };
+        renderQuickButtons();
+        drawViscChart();
+      }
+
+      const estVisc = estimateViscAtTemp(mix, tempC);
+
+      let viscClass = 'Aceitável / Equilibrado';
+      let viscNote = 'Faixa intermediária com bom equilíbrio entre fluidez e resistência térmica.';
+      let badgeClasses = 'text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300';
+
+      if (estVisc < 350) {
+        viscClass = 'Pouco viscoso / Muito fluido';
+        viscNote = 'Baixa resistência ao escoamento; fácil bombeamento/mistura, mas menor resistência a quente.';
+        badgeClasses = 'text-xs font-bold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300';
+      } else if (estVisc < 750) {
+        viscClass = 'Baixa viscosidade / Fluido';
+        viscNote = 'Escoamento facilitado e boa trabalhabilidade em temperaturas mais elevadas.';
+        badgeClasses = 'text-xs font-bold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300';
+      } else if (estVisc <= 1400) {
+        viscClass = 'Aceitável / Equilibrado';
+        viscNote = 'Faixa intermediária com bom equilíbrio entre fluidez e resistência térmica.';
+        badgeClasses = 'text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300';
+      } else if (estVisc <= 2200) {
+        viscClass = 'Viscoso';
+        viscNote = 'Maior consistência e resistência a deformações; exige atenção ao aquecimento/cisalhamento.';
+        badgeClasses = 'text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300';
+      } else {
+        viscClass = 'Muito viscoso';
+        viscNote = 'Elevada resistência ao escoamento; forte retenção térmica, porém maior esforço de bombeamento.';
+        badgeClasses = 'text-xs font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300';
+      }
+
+      document.getElementById('simResult').textContent = `${formatPt(estVisc)} cP`;
+      const classEl = document.getElementById('simViscClass');
+      classEl.textContent = viscClass;
+      classEl.className = badgeClasses;
+      document.getElementById('simMeta').textContent = `${customRatioName} a ${tempC} °C · Amolecimento est.: ${formatPt(mix.softening)} °C`;
+      document.getElementById('simViscNote').textContent = viscNote;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition';
+      });
+      const panel = document.getElementById(`panel-${tabName}`);
+      const btn = document.getElementById(`tab-${tabName}`);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition';
+      if (tabName === 'grafico') {
+        requestAnimationFrame(drawViscChart);
+      }
+      if (tabName === 'movimento') {
+        lastMotionTickMs = performance.now();
+        requestAnimationFrame(drawMotionFrames);
+      }
+    }
+
+    function toggleSofteningPause() {
+      softeningPaused = !softeningPaused;
+      const btn = document.getElementById('btn-pause-softening');
+      if (btn) {
+        btn.textContent = softeningPaused ? 'Retomar' : 'Pausar';
+        btn.className = softeningPaused
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition';
+      }
+      drawMotionFrames(performance.now());
+    }
+
+    function resetSofteningCycle() {
+      softeningSimTime = 0;
+      lastMotionTickMs = performance.now();
+      drawMotionFrames(performance.now());
+    }
+
+    const PENETRATION_CYCLE_SEC = 5.0;
+
+    function togglePenetrationPause() {
+      penetrationPaused = !penetrationPaused;
+      const btn = document.getElementById('btn-pause-penetration');
+      if (btn) btn.textContent = penetrationPaused ? 'Retomar' : 'Pausar';
+      lastMotionTickMs = performance.now();
+      drawMotionFrames(performance.now());
+    }
+
+    function resetPenetrationCycle() {
+      penetrationSimTime = 0;
+      penetrationPaused = false;
+      const btn = document.getElementById('btn-pause-penetration');
+      if (btn) btn.textContent = 'Pausar';
+      const scrub = document.getElementById('penetrationScrub');
+      if (scrub) scrub.value = '0';
+      lastMotionTickMs = performance.now();
+      drawMotionFrames(performance.now());
+    }
+
+    function scrubPenetration(valStr) {
+      const ratio = Math.max(0, Math.min(1, Number(valStr) / 1000));
+      penetrationSimTime = ratio * PENETRATION_CYCLE_SEC;
+      penetrationPaused = true;
+      const btn = document.getElementById('btn-pause-penetration');
+      if (btn) btn.textContent = 'Retomar';
+      drawMotionFrames(performance.now());
+    }
+
+    const ELASTIC_CYCLE_SEC = 6.0;
+
+    function toggleElasticPause() {
+      elasticPaused = !elasticPaused;
+      const btn = document.getElementById('btn-pause-elastic');
+      if (btn) btn.textContent = elasticPaused ? 'Retomar' : 'Pausar';
+      lastMotionTickMs = performance.now();
+      drawMotionFrames(performance.now());
+    }
+
+    function resetElasticCycle() {
+      elasticSimTime = 0;
+      elasticPaused = false;
+      const btn = document.getElementById('btn-pause-elastic');
+      if (btn) btn.textContent = 'Pausar';
+      const scrub = document.getElementById('elasticScrub');
+      if (scrub) scrub.value = '0';
+      lastMotionTickMs = performance.now();
+      drawMotionFrames(performance.now());
+    }
+
+    function scrubElastic(valStr) {
+      const ratio = Math.max(0, Math.min(1, Number(valStr) / 1000));
+      elasticSimTime = ratio * ELASTIC_CYCLE_SEC;
+      elasticPaused = true;
+      const btn = document.getElementById('btn-pause-elastic');
+      if (btn) btn.textContent = 'Retomar';
+      drawMotionFrames(performance.now());
+    }
+
+    function drawBrookfieldLoop(ctx, w, h, tSec) {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.5;
+      const cupW = Math.min(220, w * 0.58);
+      const cupH = Math.min(130, h * 0.52);
+      const cupX = cx - cupW * 0.5;
+      const cupY = h * 0.28;
+
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+      ctx.fillRect(cupX, cupY + 26, cupW, cupH - 26);
+
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cupX, cupY, cupW, cupH);
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, cupY - 24);
+      ctx.lineTo(cx, cupY + cupH * 0.62);
+      ctx.stroke();
+
+      const phase = tSec * 5.2;
+      const bladeHalfW = Math.max(8, Math.abs(Math.cos(phase)) * 34);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(cx - bladeHalfW, cupY + cupH * 0.62 - 5, bladeHalfW * 2, 10);
+
+      const torquePct = 55 + Math.sin(tSec * 2.2) * 20;
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Spindle em rotação · Torque relativo: ${torquePct.toFixed(0)}%`, cx, h - 18);
+    }
+
+    function drawSofteningLoop(ctx, w, h, simSec) {
+      ctx.clearRect(0, 0, w, h);
+      const cycleSec = 7.0;
+      const t = ((simSec % cycleSec) + cycleSec) % cycleSec;
+      const progress = t / cycleSec;
+      const tempNow = 45 + progress * 30;
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Aquecimento Anel e Bola — T ≈ ${tempNow.toFixed(1).replace('.', ',')} °C`, 14, 20);
+
+      const plateY = h - 30;
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(16, plateY);
+      ctx.lineTo(w - 16, plateY);
+      ctx.stroke();
+
+      const ringTopY = 54;
+      const maxDropPx = Math.max(26, plateY - ringTopY - 16);
+      const laneW = (w - 32) / ALL_SAMPLES.length;
+      const colors = ['#94a3b8', '#38bdf8', '#34d399', '#fbbf24', '#fb7185', '#c084fc'];
+
+      const listEl = document.getElementById('softeningRatioList');
+      const listItems = [];
+
+      ALL_SAMPLES.forEach((m, idx) => {
+        const cx = 16 + laneW * (idx + 0.5);
+        const col = colors[idx % colors.length];
+        const shortLabel = m.id === 'pg22' ? '76-22' : m.id === 'pg28' ? '76-28' : m.id;
+        const targetFactor = Math.max(0.55, Math.min(0.95, (m.softening - 67.5) / 4.0));
+        const targetDropY = ringTopY + maxDropPx * targetFactor;
+        const localFrac = Math.max(0, Math.min(1, progress / Math.max(0.35, targetFactor)));
+        const eased = localFrac * localFrac * (3 - 2 * localFrac);
+        const ballY = ringTopY + (targetDropY - ringTopY) * eased;
+
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.75;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx - laneW * 0.38, targetDropY);
+        ctx.lineTo(cx + laneW * 0.38, targetDropY);
+        ctx.stroke();
+        ctx.restore();
+
+        if (ballY > ringTopY + 3) {
+          const streamGrad = ctx.createLinearGradient(cx, ringTopY + 3, cx, ballY);
+          streamGrad.addColorStop(0, 'rgba(217, 119, 6, 0.85)');
+          streamGrad.addColorStop(1, 'rgba(251, 191, 36, 0.55)');
+
+          const topStreamHalfW = 9;
+          const botStreamHalfW = Math.max(2.5, 8 * (1 - eased * 0.65));
+
+          ctx.fillStyle = streamGrad;
+          ctx.beginPath();
+          ctx.moveTo(cx - topStreamHalfW, ringTopY + 3);
+          ctx.lineTo(cx + topStreamHalfW, ringTopY + 3);
+          ctx.lineTo(cx + botStreamHalfW, ballY);
+          ctx.lineTo(cx - botStreamHalfW, ballY);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(cx - 12, ringTopY - 4, 24, 7);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(cx, ballY, 6.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = col;
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(shortLabel, cx, 38);
+
+        listItems.push(`
+          <div class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 flex items-center justify-between gap-1">
+            <span class="font-bold text-white truncate">${shortLabel}</span>
+            <span class="text-amber-300 font-semibold whitespace-nowrap">${formatPt(m.softening)} °C</span>
+          </div>
+        `);
+      });
+
+      if (listEl) listEl.innerHTML = listItems.join('');
+    }
+
+    function drawPenetrationLoop(ctx, w, h, simSec) {
+      ctx.clearRect(0, 0, w, h);
+      const modSec = ((simSec % PENETRATION_CYCLE_SEC) + PENETRATION_CYCLE_SEC) % PENETRATION_CYCLE_SEC;
+      const raw = modSec / PENETRATION_CYCLE_SEC;
+      const p = raw < 0.72 ? raw / 0.72 : raw < 0.86 ? 1 : 1 - (raw - 0.86) / 0.14;
+      const eased = p * p * (3 - 2 * p);
+
+      const scrub = document.getElementById('penetrationScrub');
+      if (scrub && document.activeElement !== scrub) {
+        scrub.value = String(Math.round(raw * 1000));
+      }
+
+      const readout = document.getElementById('penetrationReadout');
+      if (readout) {
+        const tDisp = (raw * 5.0).toFixed(1).replace('.', ',');
+        readout.textContent = `t = ${tDisp} s · agulha de 100 g · 25 °C`;
+      }
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Ensaio de Penetração (25 °C · 100 g · 5 s)', 14, 20);
+
+      const leftMargin = 16;
+      const rightMargin = 16;
+      const laneW = Math.max(150, w - leftMargin - rightMargin) / ALL_SAMPLES.length;
+      const cupTop = 64;
+      const cupH = h - cupTop - 32;
+      const maxPenScale = 44;
+      const colors = ['#94a3b8', '#38bdf8', '#34d399', '#fbbf24', '#fb7185', '#c084fc'];
+
+      ALL_SAMPLES.forEach((m, idx) => {
+        const cx = leftMargin + laneW * (idx + 0.5);
+        const col = colors[idx % colors.length];
+        const shortLabel = m.id === 'pg22' ? '76-22' : m.id === 'pg28' ? '76-28' : m.id;
+        const cupW = Math.min(44, laneW * 0.72);
+        const cupX = cx - cupW * 0.5;
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+        ctx.fillRect(cupX, cupTop + 14, cupW, cupH - 14);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cupX, cupTop + 14, cupW, cupH - 14);
+
+        const targetDropPx = Math.max(12, Math.min(cupH - 22, (m.penEst / maxPenScale) * (cupH - 20)));
+        const targetTipY = cupTop + 14 + targetDropPx;
+        const needleTipY = cupTop + 14 + eased * targetDropPx;
+
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.8;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx - laneW * 0.42, targetTipY);
+        ctx.lineTo(cx + laneW * 0.42, targetTipY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, 32);
+        ctx.lineTo(cx, needleTipY);
+        ctx.stroke();
+
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(cx - 3, needleTipY - 5);
+        ctx.lineTo(cx + 3, needleTipY - 5);
+        ctx.lineTo(cx, needleTipY + 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(shortLabel, cx, h - 14);
+
+        ctx.fillStyle = col;
+        ctx.font = 'bold 9.5px Inter, sans-serif';
+        ctx.fillText(`${formatPt(m.penEst)}`, cx, cupTop + 8);
+      });
+    }
+
+    function drawElasticRecoveryLoop(ctx, w, h, simSec) {
+      ctx.clearRect(0, 0, w, h);
+      const modSec = ((simSec % ELASTIC_CYCLE_SEC) + ELASTIC_CYCLE_SEC) % ELASTIC_CYCLE_SEC;
+      const raw = modSec / ELASTIC_CYCLE_SEC;
+
+      const scrub = document.getElementById('elasticScrub');
+      if (scrub && document.activeElement !== scrub) {
+        scrub.value = String(Math.round(raw * 1000));
+      }
+
+      let stageLabel = 'Esticando';
+      let stretchRatio = 0;
+      let ruptured = false;
+      let recoveryRatio = 0;
+
+      if (raw < 0.40) {
+        const s = raw / 0.40;
+        stretchRatio = s * s * (3 - 2 * s);
+        stageLabel = 'Esticando';
+      } else if (raw < 0.52) {
+        stretchRatio = 1;
+        ruptured = true;
+        stageLabel = 'Rompeu';
+      } else if (raw < 0.88) {
+        const r = (raw - 0.52) / 0.36;
+        recoveryRatio = r * r * (3 - 2 * r);
+        ruptured = true;
+        stageLabel = 'Recuperando';
+      } else {
+        recoveryRatio = 1;
+        ruptured = true;
+        stageLabel = 'Deformação / Retorno';
+      }
+
+      const readout = document.getElementById('elasticReadout');
+      if (readout) readout.textContent = `${stageLabel} · 25 °C`;
+
+      ctx.fillStyle = '#d8b4fe';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Recuperação Elástica — ${stageLabel}`, 14, 18);
+
+      const startX = 112;
+      const maxStretchX = Math.max(startX + 95, w - 42);
+      const totalStretch = maxStretchX - startX;
+      const rowTop = 28;
+      const rowH = Math.max(24, (h - rowTop - 8) / ALL_SAMPLES.length);
+      const colors = ['#94a3b8', '#38bdf8', '#34d399', '#fbbf24', '#fb7185', '#c084fc'];
+
+      ALL_SAMPLES.forEach((m, idx) => {
+        const yCenter = rowTop + rowH * (idx + 0.5);
+        const col = colors[idx % colors.length];
+        const shortLabel = m.id === 'pg22' ? '76-22' : m.id === 'pg28' ? '76-28' : m.id;
+        const recFrac = m.elastic / 100;
+        const permFrac = 1 - recFrac;
+
+        const maxElongTenthsMm = Math.round(180 + (m.w28 - 0.5) * 80);
+        const activeStretchFactor = stretchRatio * (1 - recFrac * recoveryRatio);
+        const currentElongTenthsMm = Math.max(0, Math.round(maxElongTenthsMm * activeStretchFactor));
+        const currentEndX = startX + totalStretch * activeStretchFactor;
+        const currentPermDeformPct = (permFrac * 100 * recoveryRatio).toFixed(1);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${shortLabel} (${formatPt(m.elastic)}%)`, 14, yCenter + 3.5);
+
+        const peakX = startX + totalStretch * stretchRatio;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(startX, yCenter);
+        ctx.lineTo(peakX, yCenter);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(startX - 4, yCenter - 5.5, 4, 11);
+
+        const spanPx = Math.max(6, currentEndX - startX);
+        if (!ruptured) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(startX, yCenter);
+          ctx.lineTo(currentEndX, yCenter);
+          ctx.stroke();
+        } else {
+          const gapPx = Math.max(6, 14 * (1 - recoveryRatio * 0.65));
+          const midX = startX + spanPx * 0.5;
+          const leftSegEndX = Math.max(startX + 4, midX - gapPx * 0.5);
+          const rightSegStartX = Math.min(currentEndX - 4, midX + gapPx * 0.5);
+
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(startX, yCenter);
+          ctx.lineTo(leftSegEndX, yCenter);
+          ctx.moveTo(rightSegStartX, yCenter);
+          ctx.lineTo(currentEndX, yCenter);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(currentEndX - 2, yCenter - 5.5, 4.5, 11);
+
+        ctx.fillStyle = ruptured ? '#e9d5ff' : col;
+        ctx.font = 'bold 9.5px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        const infoTxt = ruptured
+          ? `Along. ${currentElongTenthsMm} | Def. ${currentPermDeformPct}%`
+          : `Along. ${currentElongTenthsMm} (0,1 mm)`;
+        ctx.fillText(infoTxt, w - 12, yCenter - 6);
+      });
+    }
+
+    function renderRatioMotionCards() {
+      const grid = document.getElementById('ratioMotionGrid');
+      if (!grid || grid.children.length > 0) return;
+
+      grid.innerHTML = MIXES.map((m) => `
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-sm">Proporção ${m.id}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 text-emerald-300">
+              ${m.p28}% 76-28 / ${m.p22}% 76-22
+            </span>
+          </div>
+          <canvas id="ratioAnim-${m.p28}${m.p22}" class="w-full h-36 rounded-lg bg-slate-900/80 block"></canvas>
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>135 °C: <strong class="text-emerald-300">${formatPt(m.v135)} cP</strong></span>
+            <span>150 °C: <strong class="text-cyan-300">${formatPt(m.v150)} cP</strong></span>
+          </div>
+          <div id="ratioViscTag-${m.p28}${m.p22}" class="text-[11px] font-semibold"></div>
+        </div>
+      `).join('');
+
+      MIXES.forEach((m) => {
+        const tagEl = document.getElementById(`ratioViscTag-${m.p28}${m.p22}`);
+        if (!tagEl) return;
+        if (m.id === '80/20') {
+          tagEl.className = 'text-[11px] font-bold text-rose-300';
+          tagEl.textContent = 'Mais viscosa entre as misturas (fluxo mais lento)';
+        } else if (m.id === '50/50') {
+          tagEl.className = 'text-[11px] font-bold text-sky-300';
+          tagEl.textContent = 'Menos viscosa entre as misturas (fluxo mais rápido)';
+        } else {
+          tagEl.className = 'text-[11px] font-semibold text-emerald-300';
+          tagEl.textContent = 'Viscosidade intermediária';
+        }
+      });
+    }
+
+    function drawSingleRatioLoop(ctx, w, h, tSec, mix) {
+      ctx.clearRect(0, 0, w, h);
+      const barX = 14;
+      const barY = 10;
+      const barW = w - 28;
+      const barH = 9;
+      const w28Px = barW * mix.w28;
+
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(barX, barY, w28Px, barH);
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(barX + w28Px, barY, barW - w28Px, barH);
+
+      const minV135 = MIXES[0].v135;
+      const maxV135 = MIXES[MIXES.length - 1].v135;
+      const viscNorm = Math.max(0, Math.min(1, (mix.v135 - minV135) / Math.max(1, maxV135 - minV135)));
+
+      const chamberTop = 26;
+      const chamberH = h - 32;
+      const chamberW = w - 28;
+      const cx = w * 0.5;
+      const cy = chamberTop + chamberH * 0.58;
+
+      ctx.fillStyle = `rgba(16, 185, 129, ${(0.14 + viscNorm * 0.24).toFixed(2)})`;
+      ctx.fillRect(14, chamberTop, chamberW, chamberH);
+      ctx.strokeStyle = viscNorm > 0.65 ? '#fb7185' : viscNorm < 0.2 ? '#38bdf8' : 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(14, chamberTop, chamberW, chamberH);
+
+      const flowSpeedPxPerSec = 115 - viscNorm * 82;
+      const particleCount = 7;
+      for (let i = 0; i < particleCount; i++) {
+        const yLane = chamberTop + 10 + (i / (particleCount - 1)) * (chamberH - 20);
+        const spanX = Math.max(30, chamberW - 20);
+        const xPos = 24 + ((tSec * flowSpeedPxPerSec + i * 31) % spanX);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(xPos, yLane, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const halfSpan = Math.max(5, Math.abs(Math.cos(tSec * (7.5 - viscNorm * 4.5))) * 20);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, chamberTop);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+
+      ctx.fillStyle = viscNorm > 0.65 ? '#f43f5e' : '#38bdf8';
+      ctx.fillRect(cx - halfSpan, cy - 4, halfSpan * 2, 8);
+    }
+
+    function drawMotionFrames(nowMs = performance.now()) {
+      const movPanel = document.getElementById('panel-movimento');
+      if (!movPanel || movPanel.classList.contains('hidden')) return;
+
+      renderRatioMotionCards();
+
+      if (lastMotionTickMs === null) lastMotionTickMs = nowMs;
+      const deltaSec = Math.max(0, Math.min(0.25, (nowMs - lastMotionTickMs) / 1000));
+      lastMotionTickMs = nowMs;
+
+      if (!softeningPaused) softeningSimTime += deltaSec;
+      if (!penetrationPaused) penetrationSimTime += deltaSec;
+      if (!elasticPaused) elasticSimTime += deltaSec;
+
+      const tSec = nowMs / 1000;
+      const dpr = window.devicePixelRatio || 1;
+
+      const c1 = document.getElementById('brookfieldAnimCanvas');
+      if (c1) {
+        const r1 = c1.getBoundingClientRect();
+        const w1 = Math.max(240, Math.floor(r1.width));
+        const h1 = Math.max(180, Math.floor(r1.height));
+        c1.width = Math.floor(w1 * dpr);
+        c1.height = Math.floor(h1 * dpr);
+        const ctx1 = c1.getContext('2d');
+        ctx1.save();
+        ctx1.scale(dpr, dpr);
+        drawBrookfieldLoop(ctx1, w1, h1, tSec);
+        ctx1.restore();
+      }
+
+      const c2 = document.getElementById('softeningAnimCanvas');
+      if (c2) {
+        const r2 = c2.getBoundingClientRect();
+        const w2 = Math.max(240, Math.floor(r2.width));
+        const h2 = Math.max(180, Math.floor(r2.height));
+        c2.width = Math.floor(w2 * dpr);
+        c2.height = Math.floor(h2 * dpr);
+        const ctx2 = c2.getContext('2d');
+        ctx2.save();
+        ctx2.scale(dpr, dpr);
+        drawSofteningLoop(ctx2, w2, h2, softeningSimTime);
+        ctx2.restore();
+      }
+
+      const c3 = document.getElementById('penetrationAnimCanvas');
+      if (c3) {
+        const r3 = c3.getBoundingClientRect();
+        const w3 = Math.max(240, Math.floor(r3.width));
+        const h3 = Math.max(180, Math.floor(r3.height));
+        c3.width = Math.floor(w3 * dpr);
+        c3.height = Math.floor(h3 * dpr);
+        const ctx3 = c3.getContext('2d');
+        ctx3.save();
+        ctx3.scale(dpr, dpr);
+        drawPenetrationLoop(ctx3, w3, h3, penetrationSimTime);
+        ctx3.restore();
+      }
+
+      const c4 = document.getElementById('elasticAnimCanvas');
+      if (c4) {
+        const r4 = c4.getBoundingClientRect();
+        const w4 = Math.max(240, Math.floor(r4.width));
+        const h4 = Math.max(180, Math.floor(r4.height));
+        c4.width = Math.floor(w4 * dpr);
+        c4.height = Math.floor(h4 * dpr);
+        const ctx4 = c4.getContext('2d');
+        ctx4.save();
+        ctx4.scale(dpr, dpr);
+        drawElasticRecoveryLoop(ctx4, w4, h4, elasticSimTime);
+        ctx4.restore();
+      }
+
+      MIXES.forEach((m) => {
+        const cm = document.getElementById(`ratioAnim-${m.p28}${m.p22}`);
+        if (!cm) return;
+        const rm = cm.getBoundingClientRect();
+        const wm = Math.max(140, Math.floor(rm.width));
+        const hm = Math.max(100, Math.floor(rm.height));
+        cm.width = Math.floor(wm * dpr);
+        cm.height = Math.floor(hm * dpr);
+        const ctxm = cm.getContext('2d');
+        ctxm.save();
+        ctxm.scale(dpr, dpr);
+        drawSingleRatioLoop(ctxm, wm, hm, tSec, m);
+        ctxm.restore();
+      });
+
+      requestAnimationFrame(drawMotionFrames);
+    }
+
+    window.addEventListener('resize', () => {
+      const graficoPanel = document.getElementById('panel-grafico');
+      if (graficoPanel && !graficoPanel.classList.contains('hidden')) {
+        drawViscChart();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable();
+      renderMemoryCards();
+      renderQuickButtons();
+      updateCustomSim();
+      setScenario('equilibrio');
+    });
+  </script>
+</body>
+</html>
