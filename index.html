@@ -87,6 +87,9 @@
       <button type="button" onclick="switchTab('movimento')" id="tab-movimento" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
         Ensaios em Movimento
       </button>
+      <button type="button" onclick="switchTab('mapa')" id="tab-mapa" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+        Mapa do Brasil (Por Região)
+      </button>
       <button type="button" onclick="switchTab('fontes')" id="tab-fontes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
         Fontes e Explicação dos Cálculos
       </button>
@@ -99,7 +102,7 @@
           <div class="space-y-1.5">
             <span id="scenarioTag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300">Recomendação Geral · Equilíbrio</span>
             <h2 id="scenarioTitle" class="text-lg sm:text-2xl font-bold text-white">Proporção ideal: 60/40 (60% PG 76-28 + 40% PG 76-22)</h2>
-            <p id="scenarioDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">Equilibra viscosidade Brookfield (1739,13 cP a 135 °C, 821,67 cP a 150 °C e 304,17 cP a 177 °C), ponto de amolecimento (69,66 °C) e retorno elástico (78,60%), evitando excesso de consistência ou perda de resistência a quente.</p>
+            <p id="scenarioDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">Bom meio-termo: nem grosso demais para misturar/compactar, nem mole demais no calor (1739,13 cP a 135 °C, 821,67 cP a 150 °C, 304,17 cP a 177 °C, amolecimento a 69,66 °C e retorno elástico de 78,60%).</p>
           </div>
           <div id="scenarioMetrics" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 min-w-[210px] shrink-0">
             <div class="text-[11px] uppercase tracking-wider text-slate-400">Viscosidade 60/40</div>
@@ -115,13 +118,13 @@
           <h3 class="text-base sm:text-lg font-bold text-white">Diferenças entre PG 76-22, PG 76-28 e as proporções</h3>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
             <li>
-              <strong class="text-emerald-300">PG 76-22:</strong> menor viscosidade Brookfield (1491,33 cP a 135 °C; 741,67 cP a 150 °C; 291,67 cP a 177 °C), amolecimento de 68,40 °C e retorno elástico de 78,00%. Favorece fluidez e menor esforço térmico/mecânico.
+              <strong class="text-emerald-300">PG 76-22:</strong> mais leve e fluido nas medições (1491,33 cP a 135 °C; 741,67 cP a 150 °C; 291,67 cP a 177 °C), amolece a 68,40 °C e volta 78,00% após esticar. Exige menos esforço para fluir.
             </li>
             <li>
-              <strong class="text-cyan-300">PG 76-28:</strong> maior viscosidade Brookfield (1904,33 cP a 135 °C; 875,00 cP a 150 °C; 312,50 cP a 177 °C), amolecimento de 70,50 °C e retorno elástico de 79,00%. Oferece maior resistência a altas temperaturas e recuperação elástica.
+              <strong class="text-cyan-300">PG 76-28:</strong> mais encorpado e firme (1904,33 cP a 135 °C; 875,00 cP a 150 °C; 312,50 cP a 177 °C), amolece a 70,50 °C e volta 79,00%. Aguenta 6 °C a mais de frio (-28 °C vs. -22 °C) e segura melhor o calor.
             </li>
             <li>
-              <strong class="text-amber-300">Efeito de 50/50 até 80/20:</strong> aumentar o teor de PG 76-28 eleva de forma contínua a viscosidade a 135 °C (1697,83 cP a 1821,73 cP), a 150 °C (808,34 cP a 848,33 cP) e a 177 °C (302,09 cP a 308,33 cP), além do ponto de amolecimento (69,45 °C a 70,08 °C) e do retorno elástico (78,50% a 78,80%).
+              <strong class="text-amber-300">De 50/50 até 80/20:</strong> quanto mais PG 76-28 entra na mistura, mais o asfalto fica encorpado (viscosidade a 135 °C sobe de 1697,83 cP para 1821,73 cP), demora mais para amolecer (69,45 °C → 70,08 °C) e recupera um pouco mais (78,50% → 78,80%).
             </li>
           </ul>
         </article>
@@ -132,18 +135,50 @@
             <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40">
               <div class="font-bold text-rose-300">Regiões quentes → Ideal: 70/30 ou 80/20</div>
               <p class="mt-1">
-                Reduz o risco de deformação permanente e trilha de roda em temperaturas elevadas por apresentar maior viscosidade (até 1821,73 cP a 135 °C e 848,33 cP a 150 °C na 80/20), maior ponto de amolecimento (69,87 °C / 70,08 °C) e maior retorno elástico (78,70% / 78,80%).
+                Ajuda a rua a não ter <strong class="text-red-400 font-bold">deformação</strong> nem <strong class="text-amber-300 font-bold">trilho de roda</strong> no sol forte, pois tem maior consistência (até 1821,73 cP a 135 °C na 80/20) e maior ponto de amolecimento (69,87 °C / 70,08 °C).
               </p>
             </div>
             <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-800/40">
               <div class="font-bold text-sky-300">Regiões frias → Ideal: 50/50 ou 60/40</div>
               <p class="mt-1">
-                Minimiza excesso de rigidez e facilita a trabalhabilidade/escoamento. A <strong>50/50</strong> oferece a menor viscosidade entre as misturas (1697,83 cP a 135 °C; 808,34 cP a 150 °C; 302,09 cP a 177 °C), menor ponto de amolecimento relativo (69,45 °C) e maior penetração estimada (40,00 × 0,1 mm); a <strong>60/40</strong> mantém equilíbrio com boa recuperação elástica.
+                Evita que o asfalto fique duro demais. A <strong>50/50</strong> é a menos grossa entre as misturas (1697,83 cP a 135 °C) e deixa a agulha penetrar mais (40,00), enquanto a <strong>60/40</strong> mantém um bom equilíbrio.
               </p>
             </div>
           </div>
         </article>
       </div>
+
+      <article class="bg-emerald-950/35 border border-emerald-700/50 rounded-2xl p-5 space-y-2.5">
+        <h3 class="text-base sm:text-lg font-bold text-emerald-200">Conclusão Geral do Estudo (Em Linguagem Simples)</h3>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Misturar <strong>PG 76-28</strong> e <strong>PG 76-22</strong> funciona como ajustar o ponto certo de uma massa: colocar mais <strong>PG 76-28</strong> deixa o asfalto mais firme, mais resistente ao calor e com menor penetração da agulha (por causa da borracha/polímero como o <strong>SBS</strong> que ajuda a aguentar até -28 °C), mas aumenta a viscosidade. Na prática: <strong>60/40</strong> é o meio-termo mais equilibrado, <strong>70/30</strong> e <strong>80/20</strong> vão melhor no calor forte, e <strong>50/50</strong> ou <strong>60/40</strong> ajudam a não pesar tanto no frio — sempre respeitando a temperatura certa na usina e na compactação.
+        </p>
+
+        <!-- Representação visual animada (tipo GIF): Clima Quente vs. Clima Frio em corte transversal -->
+        <div class="pt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/90 border border-rose-800/50 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-rose-300">Clima Quente · Pior (50/50) vs. Melhor (80/20)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">GIF Contínuo</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 leading-snug">
+              Corte transversal sob calor: o que <strong class="text-red-400 font-bold">abaixa</strong> do nível do pavimento é <strong class="text-red-400">deformação (vermelho)</strong> e o que <strong class="text-amber-300 font-bold">sobe</strong> acima do nível é <strong class="text-amber-300">trilho de roda (amarelo)</strong>. No calor, <strong>80/20</strong> é melhor e <strong>50/50</strong> é pior.
+            </p>
+            <canvas id="conclusionHotCanvas" class="w-full h-36 rounded-lg bg-slate-900 border border-slate-800 block"></canvas>
+          </div>
+
+          <div class="bg-slate-950/90 border border-sky-800/50 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sky-300">Clima Frio · Melhor (50/50) vs. Pior (80/20)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">GIF Contínuo</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 leading-snug">
+              Corte transversal no frio: o que <strong class="text-red-400 font-bold">abaixa</strong> do nível do pavimento é <strong class="text-red-400">deformação (vermelho)</strong> e o que <strong class="text-amber-300 font-bold">sobe</strong> acima do nível é <strong class="text-amber-300">trilho de roda (amarelo)</strong>. No frio, <strong>50/50</strong> mantém mais fluidez e <strong>80/20</strong> pesa mais.
+            </p>
+            <canvas id="conclusionColdCanvas" class="w-full h-36 rounded-lg bg-slate-900 border border-slate-800 block"></canvas>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- ABA 2: TABELA E CÁLCULOS -->
@@ -339,48 +374,248 @@
       </article>
     </section>
 
+    <!-- ABA: MAPA DO BRASIL POR REGIÃO -->
+    <section id="panel-mapa" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Mapa do Brasil: Regiões, Municípios e Recomendação de CAP</h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Mapa geográfico do Brasil com cores suaves por região, principais municípios/capitais e indicação da mistura PG 76-28 / PG 76-22.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 shrink-0">
+              5 Regiões · Cores Claras
+            </span>
+          </div>
+        </div>
+
+        <!-- Legenda de cores claras por região -->
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button type="button" onclick="selectBrazilRegion('norte')" class="px-3 py-1.5 rounded-lg bg-amber-200/90 text-amber-950 font-bold border border-amber-400/60 hover:brightness-95 transition">
+            Norte · 70/30
+          </button>
+          <button type="button" onclick="selectBrazilRegion('nordeste')" class="px-3 py-1.5 rounded-lg bg-rose-200/90 text-rose-950 font-bold border border-rose-400/60 hover:brightness-95 transition">
+            Nordeste · 80/20
+          </button>
+          <button type="button" onclick="selectBrazilRegion('centro-oeste')" class="px-3 py-1.5 rounded-lg bg-orange-200/90 text-orange-950 font-bold border border-orange-400/60 hover:brightness-95 transition">
+            Centro-Oeste · 70/30 a 80/20
+          </button>
+          <button type="button" onclick="selectBrazilRegion('sudeste')" class="px-3 py-1.5 rounded-lg bg-sky-200/90 text-sky-950 font-bold border border-sky-400/60 hover:brightness-95 transition">
+            Sudeste · 60/40
+          </button>
+          <button type="button" onclick="selectBrazilRegion('sul')" class="px-3 py-1.5 rounded-lg bg-emerald-200/90 text-emerald-950 font-bold border border-emerald-400/60 hover:brightness-95 transition">
+            Sul · 50/50 ou 60/40
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+            <svg id="brazilRealMapSvg" viewBox="0 0 820 790" class="w-full max-w-[700px] h-auto select-none" role="img" aria-label="Mapa do Brasil com regiões, estados, municípios e indicação de CAP">
+              <defs>
+                <filter id="cityLabelHalo" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#020617" flood-opacity="0.92" />
+                </filter>
+              </defs>
+
+              <!-- Títulos regionais coloridos no estilo da referência, sem fundo de quadro -->
+              <text x="150" y="96" text-anchor="middle" fill="#facc15" font-size="28" font-weight="900" letter-spacing="1.5">NORTE</text>
+              <text x="615" y="166" text-anchor="middle" fill="#ef4444" font-size="28" font-weight="900" letter-spacing="1.5">NORDESTE</text>
+              <text x="155" y="498" text-anchor="middle" fill="#fb923c" font-size="26" font-weight="900" letter-spacing="1.2">CENTRO OESTE</text>
+              <text x="655" y="655" text-anchor="middle" fill="#38bdf8" font-size="28" font-weight="900" letter-spacing="1.5">SUDESTE</text>
+              <text x="278" y="675" text-anchor="middle" fill="#22c55e" font-size="28" font-weight="900" letter-spacing="1.5">SUL</text>
+
+              <!-- REGIÃO NORTE -->
+              <g id="region-norte" onclick="selectBrazilRegion('norte')" class="cursor-pointer transition-opacity">
+                <!-- Roraima -->
+                <path d="M242,48 L258,31 L275,19 L291,39 L312,62 L310,96 L298,134 L272,142 L245,133 L229,103 L231,64 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="272" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">RORAIMA</text>
+
+                <!-- Amapá -->
+                <path d="M418,82 L440,58 L456,53 L470,93 L468,135 L433,156 L411,132 L411,97 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="442" y="112" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">AMAPÁ</text>
+
+                <!-- Amazonas (encostado em RR, PA, RO e AC sem folgas) -->
+                <path d="M74,194 L118,163 L168,141 L208,131 L245,133 L272,142 L298,134 L334,170 L358,216 L345,263 L254,332 L228,286 L162,262 L101,244 L69,217 L65,205 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="214" y="196" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" filter="url(#cityLabelHalo)">AMAZONAS</text>
+
+                <!-- Pará (encostado em RR, AP, MA, TO e MT sem folgas) -->
+                <path d="M298,134 L347,128 L411,132 L433,156 L468,135 L494,184 L474,254 L432,312 L374,318 L345,263 L358,216 L334,170 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="404" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" filter="url(#cityLabelHalo)">PARÁ</text>
+
+                <!-- Acre (encostado em AM e RO) -->
+                <path d="M38,262 L74,194 L101,244 L162,262 L150,314 L70,312 L30,278 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="96" y="274" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">ACRE</text>
+
+                <!-- Rondônia (encostado em AC, AM e MT) -->
+                <path d="M162,262 L228,286 L254,332 L272,442 L228,374 L170,372 L150,314 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="202" y="346" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">RONDÔNIA</text>
+
+                <!-- Tocantins (encostado em PA, MA, BA e GO) -->
+                <path d="M474,254 L500,296 L532,304 L504,388 L462,422 L424,422 L430,380 L432,312 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="468" y="332" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">TOCANTINS</text>
+              </g>
+
+              <!-- REGIÃO NORDESTE -->
+              <g id="region-nordeste" onclick="selectBrazilRegion('nordeste')" class="cursor-pointer transition-opacity">
+                <!-- Maranhão -->
+                <path d="M494,184 L544,178 L550,230 L532,304 L500,296 L474,254 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="514" y="226" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">MARANHÃO</text>
+
+                <!-- Piauí -->
+                <path d="M544,178 L574,192 L578,222 L596,256 L582,322 L532,304 L550,230 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="558" y="268" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">PIAUÍ</text>
+
+                <!-- Ceará -->
+                <path d="M574,192 L626,180 L636,226 L596,256 L578,222 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="606" y="216" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">CEARÁ</text>
+
+                <!-- Rio Grande do Norte -->
+                <path d="M626,180 L680,194 L668,218 L636,226 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="668" y1="204" x2="692" y2="204" stroke="#ef4444" stroke-width="1.3" />
+                <text x="698" y="202" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">RIO GRANDE</text>
+                <text x="698" y="214" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">DO NORTE</text>
+
+                <!-- Paraíba -->
+                <path d="M636,226 L668,218 L682,216 L676,236 L650,240 L630,244 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="674" y1="228" x2="694" y2="230" stroke="#ef4444" stroke-width="1.3" />
+                <text x="698" y="233" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">PARAÍBA</text>
+
+                <!-- Pernambuco -->
+                <path d="M596,256 L630,244 L650,240 L676,236 L684,244 L680,264 L640,268 L596,270 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="668" y1="254" x2="694" y2="256" stroke="#ef4444" stroke-width="1.3" />
+                <text x="698" y="259" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">PERNAMBUCO</text>
+
+                <!-- Alagoas -->
+                <path d="M636,270 L680,264 L660,280 L644,280 L622,282 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="668" y1="274" x2="692" y2="282" stroke="#ef4444" stroke-width="1.3" />
+                <text x="698" y="286" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">ALAGOAS</text>
+
+                <!-- Sergipe -->
+                <path d="M622,282 L644,280 L660,280 L638,306 L618,288 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="636" y1="298" x2="660" y2="312" stroke="#ef4444" stroke-width="1.3" />
+                <text x="664" y="318" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">SERGIPE</text>
+
+                <!-- Bahia -->
+                <path d="M532,304 L582,322 L596,270 L636,270 L622,282 L618,288 L638,306 L632,378 L592,448 L532,442 L504,388 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="572" y="384" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" filter="url(#cityLabelHalo)">BAHIA</text>
+              </g>
+
+              <!-- REGIÃO CENTRO-OESTE -->
+              <g id="region-centro-oeste" onclick="selectBrazilRegion('centro-oeste')" class="cursor-pointer transition-opacity">
+                <!-- Mato Grosso (encostado em RO, PA, TO, GO e MS) -->
+                <path d="M254,332 L318,320 L374,318 L432,312 L430,380 L424,422 L424,462 L348,472 L300,456 L272,442 Z" fill="#fb923c" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="342" y="394" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">MATO GROSSO</text>
+
+                <!-- Goiás e Distrito Federal -->
+                <path d="M424,422 L462,422 L504,388 L532,442 L522,452 L488,510 L476,522 L428,506 L424,462 Z" fill="#fb923c" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <rect x="468" y="434" width="18" height="10" fill="none" stroke="#ffffff" stroke-width="1.5" />
+                <text x="477" y="428" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" filter="url(#cityLabelHalo)">DISTRITO FEDERAL</text>
+                <text x="464" y="484" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">GOIÁS</text>
+
+                <!-- Mato Grosso do Sul (encostado em MT, GO, MG, SP e PR) -->
+                <path d="M300,456 L348,472 L424,462 L428,506 L476,522 L428,542 L424,598 L380,594 L316,570 Z" fill="#fb923c" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="364" y="534" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">MATO GROSSO</text>
+                <text x="364" y="548" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">DO SUL</text>
+              </g>
+
+              <!-- REGIÃO SUDESTE -->
+              <g id="region-sudeste" onclick="selectBrazilRegion('sudeste')" class="cursor-pointer transition-opacity">
+                <!-- Minas Gerais -->
+                <path d="M488,510 L522,452 L532,442 L592,448 L618,498 L588,566 L558,574 L518,576 L476,522 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="550" y="514" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">MINAS GERAIS</text>
+
+                <!-- Espírito Santo -->
+                <path d="M618,498 L644,518 L624,562 L610,564 L588,566 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="636" y1="534" x2="660" y2="536" stroke="#38bdf8" stroke-width="1.3" />
+                <text x="665" y="540" text-anchor="start" fill="#38bdf8" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">ESPÍRITO SANTO</text>
+
+                <!-- Rio de Janeiro -->
+                <path d="M558,574 L588,566 L610,564 L622,588 L572,592 L552,622 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="604" y1="584" x2="624" y2="604" stroke="#38bdf8" stroke-width="1.3" />
+                <text x="628" y="612" text-anchor="start" fill="#38bdf8" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">RIO DE JANEIRO</text>
+
+                <!-- São Paulo -->
+                <path d="M428,542 L476,522 L518,576 L558,574 L552,622 L484,644 L424,598 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="488" y="604" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">SÃO PAULO</text>
+              </g>
+
+              <!-- REGIÃO SUL -->
+              <g id="region-sul" onclick="selectBrazilRegion('sul')" class="cursor-pointer transition-opacity">
+                <!-- Paraná -->
+                <path d="M380,594 L424,598 L484,644 L478,676 L404,670 Z" fill="#22c55e" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="434" y="644" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">PARANÁ</text>
+
+                <!-- Santa Catarina -->
+                <path d="M404,670 L478,676 L468,706 L396,694 Z" fill="#22c55e" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="472" y1="688" x2="496" y2="690" stroke="#22c55e" stroke-width="1.3" />
+                <text x="500" y="694" text-anchor="start" fill="#22c55e" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">SANTA CATARINA</text>
+
+                <!-- Rio Grande do Sul -->
+                <path d="M396,694 L468,706 L438,762 L420,778 L406,762 L356,736 L376,700 Z" fill="#22c55e" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="412" y="734" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">RIO GRANDE</text>
+                <text x="412" y="748" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">DO SUL</text>
+              </g>
+
+              <!-- Camada dinâmica de estados e rótulos -->
+              <g id="brazilCitiesLayer"></g>
+            </svg>
+            <p class="mt-2 text-[11px] text-slate-400 text-center">
+              Mapa ilustrativo de contorno territorial e divisão regional do Brasil com os nomes dos estados e indicação de CAP.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div id="brazilRegionDetail" class="bg-slate-950 border border-emerald-700/50 rounded-2xl p-5 space-y-3"></div>
+            <div id="brazilRegionCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ABA 5: FONTES E EXPLICAÇÃO DOS CÁLCULOS -->
     <section id="panel-fontes" class="tab-panel hidden space-y-6">
       <article class="bg-slate-900 border border-emerald-800/50 rounded-2xl p-5 space-y-3">
         <h3 class="text-base sm:text-lg font-bold text-white">0. O que são PG 76-22 e PG 76-28, do que são feitos e qual a diferença?</h3>
         <div class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
           <p>
-            <strong class="text-cyan-300">PG</strong> significa <em>Performance Grade</em> (Grau de Desempenho), classificação que agrupa ligantes asfálticos conforme a faixa de temperatura de serviço do pavimento. O número positivo (<strong class="text-white">76</strong>) indica a temperatura máxima média de projeto do pavimento (76 °C, associada à resistência contra deformações permanentes/trilha de roda), e o número negativo (<strong class="text-white">-22</strong> ou <strong class="text-white">-28</strong>) indica a temperatura mínima de projeto.
+            <strong class="text-cyan-300">O que é PG:</strong> é a sigla de <em>Performance Grade</em> (Grau de Desempenho). Funciona como uma etiqueta de temperatura do asfalto: o <strong>76</strong> mostra que ele foi pensado para aguentar até 76 °C sem deformar fácil no calor, e o <strong>-22</strong> ou <strong>-28</strong> mostra até quanto de frio ele aguenta antes de ficar duro e quebrar fácil.
           </p>
           <p>
-            <strong class="text-emerald-300">Do que são feitos:</strong> partem de um <strong class="text-white">CAP</strong> (Cimento Asfáltico de Petróleo) e recebem modificação/aditivação — tipicamente com polímeros elastoméricos como o <strong class="text-amber-300">SBS (Estireno-Butadieno-Estireno)</strong> — para elevar a resistência a altas temperaturas e ampliar o desempenho em temperaturas baixas. O <strong class="text-amber-300">SBS</strong> é um copolímero em bloco termoplástico cujos blocos rígidos de poliestireno dão consistência e resistência mecânica a quente, enquanto o bloco central flexível de polibutadieno garante elasticidade e tenacidade no frio.
+            <strong class="text-emerald-300">Do que são feitos:</strong> a base é o <strong class="text-white">CAP</strong> (asfalto derivado do petróleo), misturado com polímeros — principalmente o <strong class="text-amber-300">SBS (Estireno-Butadieno-Estireno)</strong>, que é como uma "borracha plástica" especial. A parte de estireno dá firmeza no calor e a parte de butadieno dá elasticidade e flexibilidade no frio.
           </p>
           <p>
-            <strong class="text-amber-300">Diferença prática entre PG 76-22 e PG 76-28:</strong> ambos atendem até 76 °C no limite superior, mas o <strong class="text-cyan-300">PG 76-28</strong> estende a atuação para temperaturas mais baixas em 6 °C (-28 °C vs. -22 °C) e apresenta maior viscosidade Brookfield (1904,33 cP vs. 1491,33 cP a 135 °C), maior ponto de amolecimento (70,50 °C vs. 68,40 °C) e maior retorno elástico (79,00% vs. 78,00%), ao passo que o <strong class="text-emerald-300">PG 76-22</strong> tem menor penetração-resistência (maior penetração estimada: 42,00 vs. 38,00 × 0,1 mm) e menor viscosidade relativa.
+            <strong class="text-amber-300">Diferença entre PG 76-22 e PG 76-28:</strong> os dois aguentam até 76 °C no calor, mas o <strong class="text-cyan-300">PG 76-28</strong> aguenta 6 °C a mais de frio (-28 °C contra -22 °C). Por ter uma formulação mais reforçada para esse frio extra, ele também é mais viscoso (1904,33 cP contra 1491,33 cP a 135 °C), amolece mais tarde (70,50 °C contra 68,40 °C) e tem penetração menor (38,00 contra 42,00).
           </p>
         </div>
       </article>
 
       <article class="bg-slate-900 border border-amber-700/40 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base sm:text-lg font-bold text-white">Por que isso acontece nos ensaios? (PG 76-22, PG 76-28 e Misturas 50/50 a 80/20)</h3>
+        <h3 class="text-base sm:text-lg font-bold text-white">Por que isso acontece nos ensaios? (Explicação Simples)</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
           <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-amber-300">Por que o PG 76-28 tem penetração menor (38,00 vs. 42,00 × 0,1 mm), amolecimento maior (70,50 °C vs. 68,40 °C) e retorno elástico maior (79,00% vs. 78,00%) que o PG 76-22?</div>
+            <div class="font-bold text-amber-300">Por que o PG 76-28 tem penetração menor (38,00 vs. 42,00), amolecimento maior (70,50 °C vs. 68,40 °C) e retorno elástico maior (79,00% vs. 78,00%)?</div>
             <p>
-              Na engenharia de ligantes modificados, atingir um limite inferior mais frio (<strong>-28 °C</strong> em vez de <strong>-22 °C</strong>) mantendo o mesmo limite superior (<strong>76 °C</strong>) exige ajuste na formulação — tipicamente com maior teor ou arranjo mais estruturado de polímero elastomérico (como o <strong>SBS</strong>) e/ou base/aditivação adequada. A rede polimérica forma uma malha tridimensional no CAP que aumenta a coesão, a elasticidade e a resistência à penetração da agulha a 25 °C (por isso a agulha afunda menos no <strong>PG 76-28</strong> e no <strong>80/20</strong> do que no <strong>PG 76-22</strong> e no <strong>50/50</strong>), além de exigir mais temperatura para amolecer e aumentar a recuperação após o estiramento.
+              Para o ligante não trincar a <strong>-28 °C</strong> e ainda segurar bem as cargas, ele ganha uma rede polimérica (como o <strong>SBS</strong>) mais estruturada. Essa rede deixa o material mais "amarrado" e resistente: por isso a agulha afunda menos a 25 °C (penetração menor), é preciso esquentar mais para o asfalto amolecer e ele consegue puxar de volta um pouco mais após esticar.
             </p>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-sky-300">Por que a agulha penetra mais no 50/50 (40,00) do que no 80/20 (38,80) — e mais no PG 76-22 (42,00) do que no PG 76-28 (38,00)?</div>
+            <div class="font-bold text-sky-300">Por que no 50/50 (40,00) a agulha penetra mais do que no 80/20 (38,80) — e mais no PG 76-22 (42,00) do que no PG 76-28 (38,00)?</div>
             <p>
-              Porque a penetração a 25 °C mede quantos décimos de milímetro (<code>0,1 mm</code>) a agulha de 100 g avança em 5 s. Quanto maior a rigidez/coesão estrutural conferida pela formulação/polímero do <strong>PG 76-28</strong>, maior a resistência ao avanço da agulha — logo, o <strong>PG 76-28</strong> puro (38,00) e a mistura <strong>80/20</strong> (38,80) registram penetração menor que o <strong>PG 76-22</strong> puro (42,00) e a mistura <strong>50/50</strong> (40,00).
+              Pense na agulha como tentando furar uma gelatina mais firme ou mais macia: quanto maior a resistência do material (caso do <strong>PG 76-28</strong> puro e da mistura <strong>80/20</strong>, com 80% de PG 76-28), menos a agulha consegue afundar em 5 segundos. Já o <strong>PG 76-22</strong> puro e o <strong>50/50</strong> oferecem menos resistência, então a agulha entra mais.
             </p>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-emerald-300">Por que a viscosidade Brookfield sobe do 50/50 para o 80/20 e cai de 135 °C para 177 °C?</div>
+            <div class="font-bold text-emerald-300">Por que a viscosidade sobe do 50/50 para o 80/20, mas cai quando a temperatura aumenta (135 °C → 177 °C)?</div>
             <p>
-              O polímero (como o <strong>SBS</strong>) absorve frações leves do asfalto e forma uma rede/interação intermolecular que aumenta o atrito interno ao cisalhamento — por isso o <strong>PG 76-28</strong> (1904,33 cP a 135 °C) tem viscosidade maior que o <strong>PG 76-22</strong> (1491,33 cP a 135 °C), elevando a mistura do <strong>50/50</strong> (1697,83 cP) ao <strong>80/20</strong> (1821,73 cP). Já quando a temperatura sobe (135 °C → 150 °C → 177 °C), a energia térmica afrouxa as interações intermoleculares e amolece os domínios termoplásticos, reduzindo drasticamente a viscosidade em todas as amostras.
+              Subir de <strong>50/50</strong> para <strong>80/20</strong> aumenta a parte de <strong>PG 76-28</strong>, que tem mais resistência interna ao movimento (por causa do polímero/estrutura), deixando o asfalto mais "grosso" (viscosidade maior). Já quando você <strong>aumenta a temperatura</strong> de 135 °C para 177 °C, o calor solta as moléculas e amolece o polímero, fazendo o asfalto ficar bem mais ralo (viscosidade cai).
             </p>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-purple-300">Por que o ponto de amolecimento do 80/20 (70,08 °C) é maior que o do 50/50 (69,45 °C) e o que ocorre na Recuperação Elástica?</div>
+            <div class="font-bold text-purple-300">Por que o ponto de amolecimento do 80/20 (70,08 °C) é maior que o do 50/50 (69,45 °C) e o que acontece na Recuperação Elástica?</div>
             <p>
-              O maior teor de <strong>PG 76-28</strong> (80% vs. 50%) reforça a rede estrutural resistente ao calor, elevando o ponto de amolecimento de <strong>69,45 °C</strong> (50/50) para <strong>70,08 °C</strong> (80/20). Na <strong>Recuperação Elástica</strong>, após o estiramento e a ruptura/corte, o retorno elástico segue a média ponderada entre <strong>PG 76-28</strong> (79,00%) e <strong>PG 76-22</strong> (78,00%), indo de <strong>78,50%</strong> (50/50) a <strong>78,80%</strong> (80/20), enquanto a parte restante permanece como deformação residual.
+              Como o <strong>80/20</strong> tem mais <strong>PG 76-28</strong> (80% contra 50%), a estrutura aguenta mais calor antes de perder firmeza e deixar a bola passar pelo anel — por isso amolece a <strong>70,08 °C</strong> contra <strong>69,45 °C</strong> do <strong>50/50</strong>. Na <strong>Recuperação Elástica</strong>, o material é esticado até romper/cortar e depois encolhe de volta na porcentagem indicada (cerca de 78,50% no 50/50 até 78,80% no 80/20), ficando só uma pequena marca permanente.
             </p>
           </div>
         </div>
@@ -450,6 +685,32 @@
           </ul>
         </article>
       </div>
+
+      <article class="bg-emerald-950/35 border border-emerald-700/50 rounded-2xl p-5 space-y-2.5">
+        <h3 class="text-base sm:text-lg font-bold text-emerald-200">5. Conclusão Geral do Estudo</h3>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Em resumo: quanto mais <strong>PG 76-28</strong> entra na mistura (de <strong>50/50</strong> até <strong>80/20</strong>), maior fica a viscosidade, maior o ponto de amolecimento, maior a recuperação elástica e menor a penetração da agulha (por conta da estrutura polimérica, como o <strong>SBS</strong>, pensada para alcançar -28 °C). A mistura <strong>60/40</strong> é o equilíbrio mais seguro para uso geral, <strong>70/30</strong> e <strong>80/20</strong> são melhores para o calor, e <strong>50/50</strong> ou <strong>60/40</strong> ajudam a manter mais fluidez no frio — sempre controlando bem a temperatura na obra.
+        </p>
+
+        <!-- Representação visual animada (tipo GIF) também na conclusão da aba de fontes -->
+        <div class="pt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/90 border border-rose-800/50 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-rose-300">Clima Quente · Pior (50/50) vs. Melhor (80/20)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">GIF Contínuo</span>
+            </div>
+            <canvas id="conclusionHotCanvasFontes" class="w-full h-32 rounded-lg bg-slate-900 border border-slate-800 block"></canvas>
+          </div>
+
+          <div class="bg-slate-950/90 border border-sky-800/50 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sky-300">Clima Frio · Melhor (50/50) vs. Pior (80/20)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">GIF Contínuo</span>
+            </div>
+            <canvas id="conclusionColdCanvasFontes" class="w-full h-32 rounded-lg bg-slate-900 border border-slate-800 block"></canvas>
+          </div>
+        </div>
+      </article>
     </section>
 
   </div>
@@ -900,6 +1161,186 @@
         lastMotionTickMs = performance.now();
         requestAnimationFrame(drawMotionFrames);
       }
+      if (tabName === 'mapa') {
+        renderBrazilRegions();
+      }
+    }
+
+    const BRAZIL_REGIONS = {
+      norte: {
+        id: 'norte',
+        name: 'Região Norte',
+        fillHex: '#facc15',
+        recommended: 'Mistura 70/30 (ou 80/20 em corredores de carga pesada)',
+        badgeColor: 'bg-amber-200/90 text-amber-950',
+        climate: 'Calor constante e chuvas intensas ao longo do ano.',
+        viscRef: '135 °C: 1.780,43 cP (70/30) · Amolecimento: 69,87 °C',
+        justification: 'Ajuda a manter consistência sob temperaturas elevadas e umidade frequente, reduzindo risco de deformação permanente sem exagerar na viscosidade de usina.',
+        cities: [
+          { name: 'Manaus', uf: 'AM', x: 228, y: 194 },
+          { name: 'Belém', uf: 'PA', x: 408, y: 146 },
+          { name: 'Porto Velho', uf: 'RO', x: 218, y: 260 },
+          { name: 'Rio Branco', uf: 'AC', x: 134, y: 254 },
+          { name: 'Boa Vista', uf: 'RR', x: 268, y: 60 },
+          { name: 'Macapá', uf: 'AP', x: 412, y: 74 },
+          { name: 'Palmas', uf: 'TO', x: 446, y: 242 }
+        ]
+      },
+      nordeste: {
+        id: 'nordeste',
+        name: 'Região Nordeste',
+        fillHex: '#ef4444',
+        recommended: 'Mistura 80/20 (ou 70/30)',
+        badgeColor: 'bg-rose-200/90 text-rose-950',
+        climate: 'Altas temperaturas superficiais e forte radiação solar.',
+        viscRef: '135 °C: 1.821,73 cP (80/20) · Amolecimento: 70,08 °C',
+        justification: 'Maior fração de PG 76-28 eleva a resistência térmica e reduz a tendência à deformação e ao trilho de roda sob calor intenso.',
+        cities: [
+          { name: 'São Luís', uf: 'MA', x: 492, y: 158 },
+          { name: 'Teresina', uf: 'PI', x: 522, y: 186 },
+          { name: 'Fortaleza', uf: 'CE', x: 568, y: 162 },
+          { name: 'Natal', uf: 'RN', x: 604, y: 182 },
+          { name: 'João Pessoa', uf: 'PB', x: 606, y: 195 },
+          { name: 'Recife', uf: 'PE', x: 602, y: 205 },
+          { name: 'Maceió', uf: 'AL', x: 598, y: 215 },
+          { name: 'Aracaju', uf: 'SE', x: 588, y: 224 },
+          { name: 'Salvador', uf: 'BA', x: 568, y: 258 },
+          { name: 'Feira de Santana', uf: 'BA', x: 556, y: 250 }
+        ]
+      },
+      'centro-oeste': {
+        id: 'centro-oeste',
+        name: 'Região Centro-Oeste',
+        fillHex: '#fb923c',
+        recommended: 'Mistura 70/30 a 80/20',
+        badgeColor: 'bg-orange-200/90 text-orange-950',
+        climate: 'Clima quente na maior parte do ano com forte tráfego rodoviário.',
+        viscRef: '135 °C: 1.780,43 a 1.821,73 cP · Retorno: 78,70%–78,80%',
+        justification: 'Aumenta a firmeza em altas temperaturas e favorece a recuperação elástica sob cargas repetidas de veículos pesados.',
+        cities: [
+          { name: 'Cuiabá', uf: 'MT', x: 332, y: 298 },
+          { name: 'Rondonópolis', uf: 'MT', x: 348, y: 312 },
+          { name: 'Goiânia', uf: 'GO', x: 444, y: 318 },
+          { name: 'Brasília', uf: 'DF', x: 458, y: 316 },
+          { name: 'Campo Grande', uf: 'MS', x: 348, y: 362 }
+        ]
+      },
+      sudeste: {
+        id: 'sudeste',
+        name: 'Região Sudeste',
+        fillHex: '#0ea5e9',
+        recommended: 'Mistura 60/40 (equilíbrio geral; 70/30 em trechos quentes/pesados)',
+        badgeColor: 'bg-sky-200/90 text-sky-950',
+        climate: 'Variável: dias quentes em áreas urbanas/baixas e noites/serras mais amenas.',
+        viscRef: '135 °C: 1.739,13 cP (60/40) · Amolecimento: 69,66 °C',
+        justification: 'Oferece o melhor meio-termo entre resistência ao calor, recuperação elástica (78,60%) e trabalhabilidade na usinagem e compactação.',
+        cities: [
+          { name: 'Belo Horizonte', uf: 'MG', x: 516, y: 352 },
+          { name: 'Uberlândia', uf: 'MG', x: 482, y: 344 },
+          { name: 'Vitória', uf: 'ES', x: 566, y: 344 },
+          { name: 'Rio de Janeiro', uf: 'RJ', x: 544, y: 372 },
+          { name: 'São Paulo', uf: 'SP', x: 478, y: 388 },
+          { name: 'Campinas', uf: 'SP', x: 472, y: 378 }
+        ]
+      },
+      sul: {
+        id: 'sul',
+        name: 'Região Sul',
+        fillHex: '#22c55e',
+        recommended: 'Mistura 50/50 ou 60/40',
+        badgeColor: 'bg-emerald-200/90 text-emerald-950',
+        climate: 'Amplitude térmica maior, com invernos mais frios e geadas pontuais.',
+        viscRef: '135 °C: 1.697,83 cP (50/50) · Penetração est.: 40,00 (0,1 mm)',
+        justification: 'Evita excesso de rigidez em baixas temperaturas, mantendo melhor fluidez relativa e flexibilidade em comparação às misturas mais carregadas no frio.',
+        cities: [
+          { name: 'Curitiba', uf: 'PR', x: 416, y: 414 },
+          { name: 'Londrina', uf: 'PR', x: 396, y: 400 },
+          { name: 'Florianópolis', uf: 'SC', x: 432, y: 434 },
+          { name: 'Criciúma', uf: 'SC', x: 422, y: 440 },
+          { name: 'Joinville', uf: 'SC', x: 428, y: 428 },
+          { name: 'Porto Alegre', uf: 'RS', x: 404, y: 488 },
+          { name: 'Caxias do Sul', uf: 'RS', x: 396, y: 456 }
+        ]
+      }
+    };
+
+    let selectedBrazilRegionId = 'sul';
+    let brazilCityFilterText = '';
+
+    function selectBrazilRegion(regionId) {
+      if (BRAZIL_REGIONS[regionId]) {
+        selectedBrazilRegionId = regionId;
+      }
+      renderBrazilRegions();
+    }
+
+    function renderBrazilRegions() {
+      const detailEl = document.getElementById('brazilRegionDetail');
+      const cardsEl = document.getElementById('brazilRegionCards');
+      const citiesLayer = document.getElementById('brazilCitiesLayer');
+      if (!detailEl || !cardsEl || !citiesLayer) return;
+
+      const active = BRAZIL_REGIONS[selectedBrazilRegionId] || BRAZIL_REGIONS.sul;
+
+      Object.keys(BRAZIL_REGIONS).forEach((id) => {
+        const regGroup = document.getElementById(`region-${id}`);
+        if (!regGroup) return;
+        const paths = regGroup.querySelectorAll('path');
+        paths.forEach((p) => {
+          if (id === active.id) {
+            p.setAttribute('stroke', '#0f172a');
+            p.setAttribute('stroke-width', '2.6');
+            p.style.opacity = '1';
+          } else {
+            p.setAttribute('stroke', '#64748b');
+            p.setAttribute('stroke-width', '1.4');
+            p.style.opacity = '0.88';
+          }
+        });
+      });
+
+      // Mantém a camada limpa sem rótulos de municípios, exibindo apenas os nomes dos estados
+      citiesLayer.innerHTML = '';
+
+      const statesList = Array.from(new Set(active.cities.map((c) => c.uf))).join(', ');
+
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-sm border border-slate-500 inline-block" style="background:${active.fillHex}"></span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">${active.name}</h3>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-md ${active.badgeColor}">${active.recommended}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300"><strong class="text-white">Perfil climático:</strong> ${active.climate}</p>
+        <p class="text-xs sm:text-sm text-emerald-300 font-semibold">${active.viscRef}</p>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${active.justification}</p>
+        <div class="pt-1 text-xs text-slate-400">
+          <strong class="text-slate-200">Estados da região:</strong> ${statesList}
+        </div>
+      `;
+
+      cardsEl.innerHTML = Object.values(BRAZIL_REGIONS).map((reg) => {
+        const isSel = reg.id === active.id;
+        const ufs = Array.from(new Set(reg.cities.map((c) => c.uf))).join(' · ');
+        return `
+          <button type="button" onclick="selectBrazilRegion('${reg.id}')"
+            class="text-left p-3.5 rounded-xl border transition ${
+              isSel
+                ? 'bg-slate-800/90 border-emerald-500'
+                : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm border border-slate-500 inline-block shrink-0" style="background:${reg.fillHex}"></span>
+                <span class="font-bold text-xs sm:text-sm text-white">${reg.name}</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${reg.badgeColor}">${reg.recommended.split(' (')[0]}</span>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-400">${ufs}</p>
+          </button>
+        `;
+      }).join('');
     }
 
     function toggleSofteningPause() {
@@ -1404,6 +1845,336 @@
       ctx.fillRect(cx - halfSpan, cy - 4, halfSpan * 2, 8);
     }
 
+    // Animação em loop (tipo GIF) para clima quente: compara 50/50 vs 80/20 em corte transversal
+    function drawConclusionHotLoop(ctx, w, h, tSec) {
+      ctx.clearRect(0, 0, w, h);
+
+      const sunX = w - 34;
+      const sunY = 24;
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.55)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 3; i++) {
+        const waveShift = ((tSec * 24 + i * 10) % 28);
+        ctx.beginPath();
+        ctx.moveTo(w - 66 - waveShift, 18 + i * 6);
+        ctx.lineTo(w - 50 - waveShift, 22 + i * 6);
+        ctx.stroke();
+      }
+
+      const cycle = (Math.sin(tSec * 2.1) + 1) * 0.5;
+      const halfW = w * 0.5;
+      const lanes = [
+        {
+          x0: 14,
+          x1: halfW - 8,
+          label: 'Pior no calor: 50/50',
+          defLabel: 'Deform.: 11x',
+          rutLabel: 'Trilho ↑: 9x',
+          maxDip: 11,
+          maxHeave: 6.5,
+          tagColor: '#fca5a5'
+        },
+        {
+          x0: halfW + 8,
+          x1: w - 14,
+          label: 'Melhor no calor: 80/20',
+          defLabel: 'Deform.: 4x',
+          rutLabel: 'Trilho ↑: 3x',
+          maxDip: 3.5,
+          maxHeave: 2.2,
+          tagColor: '#6ee7b7'
+        }
+      ];
+
+      lanes.forEach((lane) => {
+        const lw = lane.x1 - lane.x0;
+        const cx = lane.x0 + lw * 0.5;
+        const baseRoadY = h - 28;
+        const dip = lane.maxDip * cycle;
+        const heave = lane.maxHeave * cycle;
+
+        ctx.fillStyle = lane.tagColor;
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lane.label, cx, 16);
+
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.25)';
+        ctx.fillRect(lane.x0, baseRoadY, lw, h - 18 - baseRoadY);
+
+        // Linha de referência do nível original do pavimento
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(lane.x0 + 4, baseRoadY);
+        ctx.lineTo(lane.x1 - 4, baseRoadY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Trilho de roda em AMARELO: o que SOBE acima do nível do pavimento nas laterais
+        const rutLeftX = lane.x0 + lw * 0.28;
+        const rutRightX = lane.x0 + lw * 0.72;
+        const crestLeftX = lane.x0 + lw * 0.16;
+        const crestRightX = lane.x0 + lw * 0.84;
+        const crestTopY = baseRoadY - heave;
+
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(lane.x0 + 4, baseRoadY);
+        ctx.quadraticCurveTo(crestLeftX, crestTopY, rutLeftX, baseRoadY);
+        ctx.moveTo(rutRightX, baseRoadY);
+        ctx.quadraticCurveTo(crestRightX, crestTopY, lane.x1 - 4, baseRoadY);
+        ctx.stroke();
+
+        // Deformação em VERMELHO: o que ABAIXA abaixo do nível do pavimento
+        const defPeakY = baseRoadY + dip * 1.45;
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rutLeftX, baseRoadY);
+        ctx.quadraticCurveTo(cx, defPeakY, rutRightX, baseRoadY);
+        ctx.stroke();
+
+        // Indicadores de deformação (vermelho) e trilho de roda (amarelo)
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.fillStyle = '#f87171';
+        ctx.textAlign = 'left';
+        ctx.fillText(lane.defLabel, lane.x0 + 6, h - 6);
+
+        ctx.fillStyle = '#facc15';
+        ctx.textAlign = 'right';
+        ctx.fillText(lane.rutLabel, lane.x1 - 6, h - 6);
+      });
+    }
+
+    // Animação em loop (tipo GIF) para clima frio: o que sobe é trilho de roda (amarelo) e o que abaixa é deformação (vermelho)
+    function drawConclusionColdLoop(ctx, w, h, tSec) {
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      for (let i = 0; i < 3; i++) {
+        const flakeY = 12 + ((tSec * 22 + i * 11) % 34);
+        ctx.fillText('❄', w - 14 - i * 14, flakeY);
+      }
+
+      const cycle = (Math.sin(tSec * 1.9) + 1) * 0.5;
+      const halfW = w * 0.5;
+      const lanes = [
+        {
+          x0: 14,
+          x1: halfW - 8,
+          label: 'Melhor no frio: 50/50',
+          defLabel: 'Deform.: 6,5x',
+          rutLabel: 'Trilho ↑: 3,8x',
+          maxDip: 6.5,
+          maxHeave: 3.8,
+          color: '#38bdf8',
+          barFrac: 0.78
+        },
+        {
+          x0: halfW + 8,
+          x1: w - 14,
+          label: 'Pior no frio: 80/20',
+          defLabel: 'Deform.: 3,0x',
+          rutLabel: 'Trilho ↑: 1,8x',
+          maxDip: 3.0,
+          maxHeave: 1.8,
+          color: '#c084fc',
+          barFrac: 0.36
+        }
+      ];
+
+      lanes.forEach((lane) => {
+        const lw = lane.x1 - lane.x0;
+        const cx = lane.x0 + lw * 0.5;
+        const baseRoadY = h - 32;
+        const dip = lane.maxDip * cycle;
+        const heave = lane.maxHeave * cycle;
+
+        ctx.fillStyle = lane.color;
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lane.label, cx, 16);
+
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.12)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(lane.x0, 26, lw, h - 44);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(lane.x0 + 6, baseRoadY);
+        ctx.lineTo(lane.x1 - 6, baseRoadY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Trilho de roda em AMARELO: o que SOBE acima do nível do pavimento nas laterais
+        const rutLeftX = lane.x0 + lw * 0.28;
+        const rutRightX = lane.x0 + lw * 0.72;
+        const crestLeftX = lane.x0 + lw * 0.16;
+        const crestRightX = lane.x0 + lw * 0.84;
+        const crestTopY = baseRoadY - heave;
+
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(lane.x0 + 6, baseRoadY);
+        ctx.quadraticCurveTo(crestLeftX, crestTopY, rutLeftX, baseRoadY);
+        ctx.moveTo(rutRightX, baseRoadY);
+        ctx.quadraticCurveTo(crestRightX, crestTopY, lane.x1 - 6, baseRoadY);
+        ctx.stroke();
+
+        // Deformação em VERMELHO: o que ABAIXA abaixo do nível do pavimento
+        const defPeakY = baseRoadY + dip * 1.35;
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(rutLeftX, baseRoadY);
+        ctx.quadraticCurveTo(cx, defPeakY, rutRightX, baseRoadY);
+        ctx.stroke();
+
+        // Indicadores de deformação (vermelho) e trilho de roda (amarelo)
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.fillStyle = '#f87171';
+        ctx.textAlign = 'left';
+        ctx.fillText(lane.defLabel, lane.x0 + 6, h - 6);
+
+        ctx.fillStyle = '#facc15';
+        ctx.textAlign = 'right';
+        ctx.fillText(lane.rutLabel, lane.x1 - 6, h - 6);
+      });
+    }
+
+    // Animação em loop (tipo GIF) para clima frio: o que sobe é trilho de roda (amarelo) e o que abaixa é deformação (vermelho)
+    function drawConclusionColdLoop(ctx, w, h, tSec) {
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      for (let i = 0; i < 3; i++) {
+        const flakeY = 12 + ((tSec * 22 + i * 11) % 34);
+        ctx.fillText('❄', w - 14 - i * 14, flakeY);
+      }
+
+      const cycle = (Math.sin(tSec * 1.9) + 1) * 0.5;
+      const halfW = w * 0.5;
+      const lanes = [
+        { x0: 14, x1: halfW - 8, label: 'Melhor no frio: 50/50', maxDip: 6.5, maxHeave: 3.8, color: '#38bdf8', barFrac: 0.78 },
+        { x0: halfW + 8, x1: w - 14, label: 'Pior no frio: 80/20', maxDip: 3.0, maxHeave: 1.8, color: '#c084fc', barFrac: 0.36 }
+      ];
+
+      lanes.forEach((lane) => {
+        const lw = lane.x1 - lane.x0;
+        const cx = lane.x0 + lw * 0.5;
+        const baseRoadY = h - 26;
+        const dip = lane.maxDip * cycle;
+        const heave = lane.maxHeave * cycle;
+
+        ctx.fillStyle = lane.color;
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lane.label, cx, 16);
+
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.12)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(lane.x0, 26, lw, h - 38);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(lane.x0 + 6, baseRoadY);
+        ctx.lineTo(lane.x1 - 6, baseRoadY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Trilho de roda em AMARELO: o que SOBE acima do nível do pavimento nas laterais
+        const rutLeftX = lane.x0 + lw * 0.28;
+        const rutRightX = lane.x0 + lw * 0.72;
+        const crestLeftX = lane.x0 + lw * 0.16;
+        const crestRightX = lane.x0 + lw * 0.84;
+        const crestTopY = baseRoadY - heave;
+
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(lane.x0 + 6, baseRoadY);
+        ctx.quadraticCurveTo(crestLeftX, crestTopY, rutLeftX, baseRoadY);
+        ctx.moveTo(rutRightX, baseRoadY);
+        ctx.quadraticCurveTo(crestRightX, crestTopY, lane.x1 - 6, baseRoadY);
+        ctx.stroke();
+
+        // Deformação em VERMELHO: o que ABAIXA abaixo do nível do pavimento sob a roda
+        const defPeakY = baseRoadY + dip * 1.35;
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(rutLeftX, baseRoadY);
+        ctx.quadraticCurveTo(cx, defPeakY, rutRightX, baseRoadY);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+        ctx.fillRect(lane.x0 + 8, h - 13, lw - 16, 6);
+        ctx.fillStyle = lane.color;
+        ctx.fillRect(lane.x0 + 8, h - 13, (lw - 16) * lane.barFrac, 6);
+      });
+    }
+
+    function drawConclusionMotionCanvases(nowMs = performance.now()) {
+      const tSec = nowMs / 1000;
+      const dpr = window.devicePixelRatio || 1;
+
+      const hotIds = ['conclusionHotCanvas', 'conclusionHotCanvasFontes'];
+      const coldIds = ['conclusionColdCanvas', 'conclusionColdCanvasFontes'];
+
+      hotIds.forEach((id) => {
+        const c = document.getElementById(id);
+        if (!c || c.offsetParent === null) return;
+        const r = c.getBoundingClientRect();
+        const w = Math.max(180, Math.floor(r.width));
+        const h = Math.max(96, Math.floor(r.height));
+        c.width = Math.floor(w * dpr);
+        c.height = Math.floor(h * dpr);
+        const ctx = c.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        drawConclusionHotLoop(ctx, w, h, tSec);
+        ctx.restore();
+      });
+
+      coldIds.forEach((id) => {
+        const c = document.getElementById(id);
+        if (!c || c.offsetParent === null) return;
+        const r = c.getBoundingClientRect();
+        const w = Math.max(180, Math.floor(r.width));
+        const h = Math.max(96, Math.floor(r.height));
+        c.width = Math.floor(w * dpr);
+        c.height = Math.floor(h * dpr);
+        const ctx = c.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        drawConclusionColdLoop(ctx, w, h, tSec);
+        ctx.restore();
+      });
+
+      requestAnimationFrame(drawConclusionMotionCanvases);
+    }
+
     function drawMotionFrames(nowMs = performance.now()) {
       const movPanel = document.getElementById('panel-movimento');
       if (!movPanel || movPanel.classList.contains('hidden')) return;
@@ -1508,6 +2279,7 @@
       renderQuickButtons();
       updateCustomSim();
       setScenario('equilibrio');
+      requestAnimationFrame(drawConclusionMotionCanvases);
     });
   </script>
 </body>
