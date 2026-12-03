@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estudo Comparativo de Viscosidade em Misturas PG 76-22 e PG 76-28</title>
+  <title>Estudo Comparativo de Viscosidade em Misturas CAP 76-28 e CAP 50-70</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -23,10 +23,10 @@
           Mecânica dos Fluidos · Ligantes Asfálticos
         </span>
         <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
-          Estudo Comparativo de Viscosidade em Misturas PG 76-22 e PG 76-28
+          Estudo Comparativo de Viscosidade em Misturas CAP 76-28 e CAP 50-70
         </h1>
         <p class="text-xs sm:text-sm text-emerald-200/85">
-          Bases PG 76-22 e PG 76-28, cálculos e estimativas das proporções 50/50 a 80/20 com foco em viscosidade.
+          Bases CAP 76-28 (UFSM) e CAP 50-70 (Greca Asfaltos), cálculos e estimativas das proporções 50/50 a 80/20 com foco em viscosidade Brookfield.
         </p>
       </div>
 
@@ -69,8 +69,8 @@
     <!-- Aviso de metodologia e estimativas -->
     <div class="bg-amber-950/40 border border-amber-700/50 rounded-xl p-4 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
       <strong class="font-semibold text-amber-300">Critério de cálculo e estimativas:</strong>
-      As referências oficiais são as bases <strong class="text-white">PG 76-22</strong> e <strong class="text-white">PG 76-28</strong> (com viscosidades das bases ensaiadas pela <strong class="text-cyan-300">UFSM</strong>).
-      Para as misturas <strong class="text-white">50/50</strong>, <strong class="text-white">60/40</strong>, <strong class="text-white">70/30</strong> e <strong class="text-white">80/20</strong> (fração PG 76-28 / PG 76-22), aplica-se média ponderada em massa. Onde havia lacunas (como penetração a 25 °C e viscosidades intermediárias), aplicam-se estimativas ancoradas nas próprias bases PG 76-22 e PG 76-28.
+      Para o <strong class="text-cyan-300">CAP 50-70</strong>, foi utilizada a viscosidade indicada pela <strong class="text-white">Greca Asfaltos</strong> conforme a tabela de especificação (135 °C: 274,00 cP máx.; 150 °C: 112,00 cP máx.; 177 °C: 171,00 cP, ponto médio da faixa 57 a 285 cP máx.; ponto de amolecimento mín. 46,00 °C; penetração 50 a 70, média de referência 60,00), enquanto para o <strong class="text-white">CAP 76-28</strong> o ensaio de viscosidade foi feito pela <strong class="text-cyan-300">UFSM</strong> (1.904,33 cP a 135 °C, 875,00 cP a 150 °C e 312,50 cP a 177 °C).
+      Para as misturas <strong class="text-white">50/50</strong>, <strong class="text-white">60/40</strong>, <strong class="text-white">70/30</strong> e <strong class="text-white">80/20</strong> (fração CAP 76-28 / CAP 50-70 — por exemplo, <strong class="text-white">80/20 = 80% CAP 76-28 + 20% CAP 50-70</strong>), aplica-se média ponderada em massa. Onde havia lacunas (como penetração a 25 °C e viscosidades intermediárias), aplicam-se estimativas ancoradas nas bases CAP 76-28 e CAP 50-70.
     </div>
 
     <!-- Navegação por abas -->
@@ -93,6 +93,9 @@
       <button type="button" onclick="switchTab('fontes')" id="tab-fontes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
         Fontes e Explicação dos Cálculos
       </button>
+      <button type="button" onclick="switchTab('noticia')" id="tab-noticia" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+        Notícia (Calor e Asfalto)
+      </button>
     </nav>
 
     <!-- ABA 1: RESUMO -->
@@ -101,30 +104,25 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <span id="scenarioTag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300">Recomendação Geral · Equilíbrio</span>
-            <h2 id="scenarioTitle" class="text-lg sm:text-2xl font-bold text-white">Proporção ideal: 60/40 (60% PG 76-28 + 40% PG 76-22)</h2>
-            <p id="scenarioDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">Bom meio-termo: nem grosso demais para misturar/compactar, nem mole demais no calor (1739,13 cP a 135 °C, 821,67 cP a 150 °C, 304,17 cP a 177 °C, amolecimento a 69,66 °C e retorno elástico de 78,60%).</p>
+            <h2 id="scenarioTitle" class="text-lg sm:text-2xl font-bold text-white">Proporção ideal: 60/40 (60% CAP 76-28 + 40% CAP 50-70)</h2>
+            <p id="scenarioDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl"></p>
           </div>
-          <div id="scenarioMetrics" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 min-w-[210px] shrink-0">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400">Viscosidade 60/40</div>
-            <div class="mt-1 text-sm font-semibold text-emerald-300">135 °C: 1739,13 cP</div>
-            <div class="text-sm font-semibold text-cyan-300">150 °C: 821,67 cP</div>
-            <div class="text-sm font-semibold text-amber-300">177 °C: 304,17 cP</div>
-          </div>
+          <div id="scenarioMetrics" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 min-w-[220px] shrink-0"></div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-          <h3 class="text-base sm:text-lg font-bold text-white">Diferenças entre PG 76-22, PG 76-28 e as proporções</h3>
+          <h3 class="text-base sm:text-lg font-bold text-white">Diferenças entre CAP 50-70, CAP 76-28 e as proporções</h3>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
             <li>
-              <strong class="text-emerald-300">PG 76-22:</strong> mais leve e fluido nas medições (1491,33 cP a 135 °C; 741,67 cP a 150 °C; 291,67 cP a 177 °C), amolece a 68,40 °C e volta 78,00% após esticar. Exige menos esforço para fluir.
+              <strong class="text-emerald-300">CAP 50-70 (Greca Asfaltos):</strong> Cimento Asfáltico de Petróleo convencional classificado por penetração na faixa de 50 a 70 (0,1 mm) a 25 °C; foi utilizada a viscosidade indicada pela <strong class="text-white">Greca Asfaltos</strong> da tabela (274,00 cP a 135 °C; 112,00 cP a 150 °C; 171,00 cP a 177 °C — ponto médio de 57 a 285 cP), amolecimento mín. de 46,00 °C e retorno elástico de referência de 78,00%.
             </li>
             <li>
-              <strong class="text-cyan-300">PG 76-28:</strong> mais encorpado e firme (1904,33 cP a 135 °C; 875,00 cP a 150 °C; 312,50 cP a 177 °C), amolece a 70,50 °C e volta 79,00%. Aguenta 6 °C a mais de frio (-28 °C vs. -22 °C) e segura melhor o calor.
+              <strong class="text-cyan-300">CAP 76-28 (UFSM):</strong> ligante asfáltico de desempenho na faixa 76 a quente e -28 °C a frio, com ensaio de viscosidade feito pela <strong class="text-white">UFSM</strong> (1.904,33 cP a 135 °C; 875,00 cP a 150 °C; 312,50 cP a 177 °C), amolecimento de 70,50 °C e retorno elástico de 79,00%.
             </li>
             <li>
-              <strong class="text-amber-300">De 50/50 até 80/20:</strong> quanto mais PG 76-28 entra na mistura, mais o asfalto fica encorpado (viscosidade a 135 °C sobe de 1697,83 cP para 1821,73 cP), demora mais para amolecer (69,45 °C → 70,08 °C) e recupera um pouco mais (78,50% → 78,80%).
+              <strong class="text-amber-300">De 50/50 até 80/20:</strong> na ordem <code class="text-white">CAP 76-28 / CAP 50-70</code> (ex.: <strong class="text-white">80/20 = 80% CAP 76-28 + 20% CAP 50-70</strong>), a viscosidade a 135 °C sobe de 1.089,17 cP para 1.578,26 cP, o amolecimento vai de 58,25 °C para 65,60 °C e a penetração estimada vai de 49,00 para 42,40.
             </li>
           </ul>
         </article>
@@ -135,13 +133,13 @@
             <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40">
               <div class="font-bold text-rose-300">Regiões quentes → Ideal: 70/30 ou 80/20</div>
               <p class="mt-1">
-                Ajuda a rua a não ter <strong class="text-red-400 font-bold">deformação</strong> nem <strong class="text-amber-300 font-bold">trilho de roda</strong> no sol forte, pois tem maior consistência (até 1821,73 cP a 135 °C na 80/20) e maior ponto de amolecimento (69,87 °C / 70,08 °C).
+                Ajuda a rua a não ter <strong class="text-red-400 font-bold">deformação</strong> nem <strong class="text-amber-300 font-bold">trilho de roda</strong> no sol forte, pois tem maior consistência (até 1.578,26 cP a 135 °C na 80/20, com 80% CAP 76-28 + 20% CAP 50-70) e maior ponto de amolecimento (63,15 °C / 65,60 °C).
               </p>
             </div>
             <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-800/40">
               <div class="font-bold text-sky-300">Regiões frias → Ideal: 50/50 ou 60/40</div>
               <p class="mt-1">
-                Evita que o asfalto fique duro demais. A <strong>50/50</strong> é a menos grossa entre as misturas (1697,83 cP a 135 °C) e deixa a agulha penetrar mais (40,00), enquanto a <strong>60/40</strong> mantém um bom equilíbrio.
+                Evita que o asfalto fique duro demais dentro do grupo das misturas. A <strong>50/50</strong> tem menor viscosidade a 135 °C entre as misturas (1.089,17 cP) e penetração estimada mais alta (49,00), enquanto a <strong>60/40</strong> mantém equilíbrio intermediário.
               </p>
             </div>
           </div>
@@ -151,10 +149,9 @@
       <article class="bg-emerald-950/35 border border-emerald-700/50 rounded-2xl p-5 space-y-2.5">
         <h3 class="text-base sm:text-lg font-bold text-emerald-200">Conclusão Geral do Estudo (Em Linguagem Simples)</h3>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          Misturar <strong>PG 76-28</strong> e <strong>PG 76-22</strong> funciona como ajustar o ponto certo de uma massa: colocar mais <strong>PG 76-28</strong> deixa o asfalto mais firme, mais resistente ao calor e com menor penetração da agulha (por causa da borracha/polímero como o <strong>SBS</strong> que ajuda a aguentar até -28 °C), mas aumenta a viscosidade. Na prática: <strong>60/40</strong> é o meio-termo mais equilibrado, <strong>70/30</strong> e <strong>80/20</strong> vão melhor no calor forte, e <strong>50/50</strong> ou <strong>60/40</strong> ajudam a não pesar tanto no frio — sempre respeitando a temperatura certa na usina e na compactação.
+          Misturar <strong>CAP 76-28</strong> (ensaio de viscosidade feito pela <strong>UFSM</strong>) e <strong>CAP 50-70</strong> (usando para o CAP 50-70 a viscosidade indicada pela <strong>Greca Asfaltos</strong>) permite ajustar a consistência e a resistência térmica: aumentar a fração de <strong>CAP 76-28</strong> (de <strong>50/50</strong> até <strong>80/20</strong>, onde <strong>80/20</strong> significa <strong>80% CAP 76-28 + 20% CAP 50-70</strong>) eleva a viscosidade Brookfield e o ponto de amolecimento, enquanto frações menores reduzem a rigidez relativa — sempre respeitando a temperatura adequada na usina e na compactação.
         </p>
 
-        <!-- Representação visual animada (tipo GIF): Clima Quente vs. Clima Frio em corte transversal -->
         <div class="pt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-950/90 border border-rose-800/50 rounded-xl p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -185,9 +182,9 @@
     <section id="panel-calculos" class="tab-panel hidden space-y-6">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Tabela consolidada: bases PG e misturas</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Tabela consolidada: bases CAP 50-70 (Greca Asfaltos) e CAP 76-28 (UFSM)</h2>
           <p class="text-xs sm:text-sm text-slate-400">
-            Fórmula: <code class="text-emerald-300">Valor = w₁·(PG 76-28) + w₂·(PG 76-22)</code>. Penetração estimada via bases PG.
+            Fórmula: <code class="text-emerald-300">Valor = w₁·(CAP 76-28) + w₂·(CAP 50-70)</code> · Ordem <code class="text-cyan-300">CAP 76-28 / CAP 50-70</code>.
           </p>
         </div>
 
@@ -220,7 +217,7 @@
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-white">Curva de Viscosidade Brookfield e Estimativa Térmica</h2>
             <p class="text-xs sm:text-sm text-slate-400">
-              Selecione uma amostra ou ajuste a fração de PG 76-28 e a temperatura (°C) para estimar a viscosidade.
+              Selecione uma amostra ou ajuste a fração de CAP 76-28 e a temperatura (°C) para estimar a viscosidade.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -243,8 +240,8 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
             <label for="pg28Slider" class="block text-xs font-semibold text-slate-300">
-              Fração de PG 76-28: <span id="pg28Label" class="text-emerald-400 font-bold">60%</span>
-              <span class="text-slate-500"> (PG 76-22: <span id="pg22Label">40%</span>)</span>
+              Fração de CAP 76-28: <span id="pg28Label" class="text-emerald-400 font-bold">60%</span>
+              <span class="text-slate-500"> (CAP 50-70: <span id="pg22Label">40%</span>)</span>
             </label>
             <input id="pg28Slider" type="range" min="0" max="100" step="5" value="60" oninput="updateCustomSim()" class="w-full accent-emerald-500 cursor-pointer">
           </div>
@@ -263,8 +260,8 @@
               </span>
               <span id="simViscClass" class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">Aceitável / Equilibrado</span>
             </div>
-            <div id="simResult" class="text-xl sm:text-2xl font-extrabold text-white">850,38 cP</div>
-            <div id="simMeta" class="text-xs font-medium text-emerald-200">Mistura 60/40 a 150 °C · Amolecimento est.: 69,66 °C</div>
+            <div id="simResult" class="text-xl sm:text-2xl font-extrabold text-white">569,80 cP</div>
+            <div id="simMeta" class="text-xs font-medium text-emerald-200">Mistura 60/40 a 150 °C · Amolecimento est.: 60,70 °C</div>
             <div id="simViscNote" class="text-xs text-slate-300 leading-snug">Faixa intermediária com bom equilíbrio entre fluidez e resistência térmica.</div>
           </div>
         </div>
@@ -280,7 +277,7 @@
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">GIF Contínuo</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-300">
-            Representa o spindle girando no ligante aquecido a 135 °C, 150 °C e 177 °C para medir a viscosidade rotacional (cP).
+            Representa o spindle girando no ligante aquecido a 135 °C, 150 °C e 177 °C para medir a viscosidade rotacional Brookfield (cP).
           </p>
           <div class="w-full h-52 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
             <canvas id="brookfieldAnimCanvas" class="w-full h-full block"></canvas>
@@ -301,7 +298,7 @@
             </div>
           </div>
           <p class="text-xs sm:text-sm text-slate-300">
-            Cada proporção e base pura tem seu conjunto anel + bola lado a lado; as linhas tracejadas marcam a cota de amolecimento durante o aquecimento, com o ligante escorrendo junto com a bola.
+            Cada proporção e base tem seu conjunto anel + bola lado a lado; as linhas tracejadas marcam a cota de amolecimento durante o aquecimento.
           </p>
           <div class="w-full h-72 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
             <canvas id="softeningAnimCanvas" class="w-full h-full block"></canvas>
@@ -317,7 +314,7 @@
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">GIF Contínuo</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-300">
-            Comparação animada da profundidade de penetração da agulha (em 0,1 mm) nas bases puras e misturas 50/50 a 80/20 a 25 °C durante 5 s.
+            Comparação animada da profundidade de penetração da agulha (em 0,1 mm) nas bases e misturas 50/50 a 80/20 a 25 °C durante 5 s.
           </p>
           <div class="w-full h-64 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
             <canvas id="penetrationAnimCanvas" class="w-full h-full block"></canvas>
@@ -363,7 +360,7 @@
           <div>
             <h3 class="text-base sm:text-lg font-bold text-white">Simulação em Loop por Proporção (50/50 · 60/40 · 70/30 · 80/20)</h3>
             <p class="text-xs sm:text-sm text-slate-300">
-              Cada card mostra a composição de PG 76-28 (azul) e PG 76-22 (verde) e o comportamento do fluxo/viscosidade em movimento contínuo.
+              Cada card mostra a composição de CAP 76-28 (azul) e CAP 50-70 (verde) e o comportamento do fluxo/viscosidade em movimento contínuo.
             </p>
           </div>
           <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 self-start sm:self-auto">
@@ -374,24 +371,23 @@
       </article>
     </section>
 
-    <!-- ABA: MAPA DO BRASIL POR REGIÃO -->
+    <!-- ABA 5: MAPA DO BRASIL POR REGIÃO -->
     <section id="panel-mapa" class="tab-panel hidden space-y-6">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Mapa do Brasil: Regiões, Municípios e Recomendação de CAP</h2>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Mapa do Brasil: Regiões, Estados e Recomendação de CAP</h2>
             <p class="text-xs sm:text-sm text-slate-400">
-              Mapa geográfico do Brasil com cores suaves por região, principais municípios/capitais e indicação da mistura PG 76-28 / PG 76-22.
+              Mapa geográfico do Brasil com cores por região e indicação da mistura CAP 76-28 / CAP 50-70 (Greca Asfaltos).
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 shrink-0">
-              5 Regiões · Cores Claras
+              5 Regiões
             </span>
           </div>
         </div>
 
-        <!-- Legenda de cores claras por região -->
         <div class="flex flex-wrap gap-2 text-xs">
           <button type="button" onclick="selectBrazilRegion('norte')" class="px-3 py-1.5 rounded-lg bg-amber-200/90 text-amber-950 font-bold border border-amber-400/60 hover:brightness-95 transition">
             Norte · 70/30
@@ -412,153 +408,120 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col items-center">
-            <svg id="brazilRealMapSvg" viewBox="0 0 820 790" class="w-full max-w-[700px] h-auto select-none" role="img" aria-label="Mapa do Brasil com regiões, estados, municípios e indicação de CAP">
+            <svg id="brazilRealMapSvg" viewBox="0 0 820 790" class="w-full max-w-[700px] h-auto select-none" role="img" aria-label="Mapa do Brasil com regiões, estados e indicação de CAP">
               <defs>
                 <filter id="cityLabelHalo" x="-25%" y="-25%" width="150%" height="150%">
                   <feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#020617" flood-opacity="0.92" />
                 </filter>
               </defs>
 
-              <!-- Títulos regionais coloridos no estilo da referência, sem fundo de quadro -->
               <text x="150" y="96" text-anchor="middle" fill="#facc15" font-size="28" font-weight="900" letter-spacing="1.5">NORTE</text>
               <text x="615" y="166" text-anchor="middle" fill="#ef4444" font-size="28" font-weight="900" letter-spacing="1.5">NORDESTE</text>
               <text x="155" y="498" text-anchor="middle" fill="#fb923c" font-size="26" font-weight="900" letter-spacing="1.2">CENTRO OESTE</text>
               <text x="655" y="655" text-anchor="middle" fill="#38bdf8" font-size="28" font-weight="900" letter-spacing="1.5">SUDESTE</text>
               <text x="278" y="675" text-anchor="middle" fill="#22c55e" font-size="28" font-weight="900" letter-spacing="1.5">SUL</text>
 
-              <!-- REGIÃO NORTE -->
               <g id="region-norte" onclick="selectBrazilRegion('norte')" class="cursor-pointer transition-opacity">
-                <!-- Roraima -->
                 <path d="M242,48 L258,31 L275,19 L291,39 L312,62 L310,96 L298,134 L272,142 L245,133 L229,103 L231,64 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="272" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">RORAIMA</text>
 
-                <!-- Amapá -->
                 <path d="M418,82 L440,58 L456,53 L470,93 L468,135 L433,156 L411,132 L411,97 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="442" y="112" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">AMAPÁ</text>
 
-                <!-- Amazonas (encostado em RR, PA, RO e AC sem folgas) -->
                 <path d="M74,194 L118,163 L168,141 L208,131 L245,133 L272,142 L298,134 L334,170 L358,216 L345,263 L254,332 L228,286 L162,262 L101,244 L69,217 L65,205 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="214" y="196" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" filter="url(#cityLabelHalo)">AMAZONAS</text>
 
-                <!-- Pará (encostado em RR, AP, MA, TO e MT sem folgas) -->
                 <path d="M298,134 L347,128 L411,132 L433,156 L468,135 L494,184 L474,254 L432,312 L374,318 L345,263 L358,216 L334,170 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="404" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" filter="url(#cityLabelHalo)">PARÁ</text>
 
-                <!-- Acre (encostado em AM e RO) -->
                 <path d="M38,262 L74,194 L101,244 L162,262 L150,314 L70,312 L30,278 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="96" y="274" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">ACRE</text>
 
-                <!-- Rondônia (encostado em AC, AM e MT) -->
                 <path d="M162,262 L228,286 L254,332 L272,442 L228,374 L170,372 L150,314 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="202" y="346" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">RONDÔNIA</text>
 
-                <!-- Tocantins (encostado em PA, MA, BA e GO) -->
                 <path d="M474,254 L500,296 L532,304 L504,388 L462,422 L424,422 L430,380 L432,312 Z" fill="#facc15" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="468" y="332" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">TOCANTINS</text>
               </g>
 
-              <!-- REGIÃO NORDESTE -->
               <g id="region-nordeste" onclick="selectBrazilRegion('nordeste')" class="cursor-pointer transition-opacity">
-                <!-- Maranhão -->
                 <path d="M494,184 L544,178 L550,230 L532,304 L500,296 L474,254 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="514" y="226" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">MARANHÃO</text>
 
-                <!-- Piauí -->
                 <path d="M544,178 L574,192 L578,222 L596,256 L582,322 L532,304 L550,230 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="558" y="268" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">PIAUÍ</text>
 
-                <!-- Ceará -->
                 <path d="M574,192 L626,180 L636,226 L596,256 L578,222 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="606" y="216" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">CEARÁ</text>
 
-                <!-- Rio Grande do Norte -->
                 <path d="M626,180 L680,194 L668,218 L636,226 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="668" y1="204" x2="692" y2="204" stroke="#ef4444" stroke-width="1.3" />
                 <text x="698" y="202" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">RIO GRANDE</text>
                 <text x="698" y="214" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">DO NORTE</text>
 
-                <!-- Paraíba -->
                 <path d="M636,226 L668,218 L682,216 L676,236 L650,240 L630,244 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="674" y1="228" x2="694" y2="230" stroke="#ef4444" stroke-width="1.3" />
                 <text x="698" y="233" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">PARAÍBA</text>
 
-                <!-- Pernambuco -->
                 <path d="M596,256 L630,244 L650,240 L676,236 L684,244 L680,264 L640,268 L596,270 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="668" y1="254" x2="694" y2="256" stroke="#ef4444" stroke-width="1.3" />
                 <text x="698" y="259" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">PERNAMBUCO</text>
 
-                <!-- Alagoas -->
                 <path d="M636,270 L680,264 L660,280 L644,280 L622,282 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="668" y1="274" x2="692" y2="282" stroke="#ef4444" stroke-width="1.3" />
                 <text x="698" y="286" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">ALAGOAS</text>
 
-                <!-- Sergipe -->
                 <path d="M622,282 L644,280 L660,280 L638,306 L618,288 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="636" y1="298" x2="660" y2="312" stroke="#ef4444" stroke-width="1.3" />
                 <text x="664" y="318" text-anchor="start" fill="#ef4444" font-size="11" font-weight="800" filter="url(#cityLabelHalo)">SERGIPE</text>
 
-                <!-- Bahia -->
                 <path d="M532,304 L582,322 L596,270 L636,270 L622,282 L618,288 L638,306 L632,378 L592,448 L532,442 L504,388 Z" fill="#ef4444" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="572" y="384" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" filter="url(#cityLabelHalo)">BAHIA</text>
               </g>
 
-              <!-- REGIÃO CENTRO-OESTE -->
               <g id="region-centro-oeste" onclick="selectBrazilRegion('centro-oeste')" class="cursor-pointer transition-opacity">
-                <!-- Mato Grosso (encostado em RO, PA, TO, GO e MS) -->
                 <path d="M254,332 L318,320 L374,318 L432,312 L430,380 L424,422 L424,462 L348,472 L300,456 L272,442 Z" fill="#fb923c" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="342" y="394" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">MATO GROSSO</text>
 
-                <!-- Goiás e Distrito Federal -->
                 <path d="M424,422 L462,422 L504,388 L532,442 L522,452 L488,510 L476,522 L428,506 L424,462 Z" fill="#fb923c" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <rect x="468" y="434" width="18" height="10" fill="none" stroke="#ffffff" stroke-width="1.5" />
                 <text x="477" y="428" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" filter="url(#cityLabelHalo)">DISTRITO FEDERAL</text>
                 <text x="464" y="484" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">GOIÁS</text>
 
-                <!-- Mato Grosso do Sul (encostado em MT, GO, MG, SP e PR) -->
                 <path d="M300,456 L348,472 L424,462 L428,506 L476,522 L428,542 L424,598 L380,594 L316,570 Z" fill="#fb923c" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="364" y="534" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">MATO GROSSO</text>
                 <text x="364" y="548" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">DO SUL</text>
               </g>
 
-              <!-- REGIÃO SUDESTE -->
               <g id="region-sudeste" onclick="selectBrazilRegion('sudeste')" class="cursor-pointer transition-opacity">
-                <!-- Minas Gerais -->
                 <path d="M488,510 L522,452 L532,442 L592,448 L618,498 L588,566 L558,574 L518,576 L476,522 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="550" y="514" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">MINAS GERAIS</text>
 
-                <!-- Espírito Santo -->
                 <path d="M618,498 L644,518 L624,562 L610,564 L588,566 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="636" y1="534" x2="660" y2="536" stroke="#38bdf8" stroke-width="1.3" />
                 <text x="665" y="540" text-anchor="start" fill="#38bdf8" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">ESPÍRITO SANTO</text>
 
-                <!-- Rio de Janeiro -->
                 <path d="M558,574 L588,566 L610,564 L622,588 L572,592 L552,622 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="604" y1="584" x2="624" y2="604" stroke="#38bdf8" stroke-width="1.3" />
                 <text x="628" y="612" text-anchor="start" fill="#38bdf8" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">RIO DE JANEIRO</text>
 
-                <!-- São Paulo -->
                 <path d="M428,542 L476,522 L518,576 L558,574 L552,622 L484,644 L424,598 Z" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="488" y="604" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" filter="url(#cityLabelHalo)">SÃO PAULO</text>
               </g>
 
-              <!-- REGIÃO SUL -->
               <g id="region-sul" onclick="selectBrazilRegion('sul')" class="cursor-pointer transition-opacity">
-                <!-- Paraná -->
                 <path d="M380,594 L424,598 L484,644 L478,676 L404,670 Z" fill="#22c55e" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="434" y="644" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" filter="url(#cityLabelHalo)">PARANÁ</text>
 
-                <!-- Santa Catarina -->
                 <path d="M404,670 L478,676 L468,706 L396,694 Z" fill="#22c55e" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <line x1="472" y1="688" x2="496" y2="690" stroke="#22c55e" stroke-width="1.3" />
                 <text x="500" y="694" text-anchor="start" fill="#22c55e" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">SANTA CATARINA</text>
 
-                <!-- Rio Grande do Sul -->
                 <path d="M396,694 L468,706 L438,762 L420,778 L406,762 L356,736 L376,700 Z" fill="#22c55e" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
                 <text x="412" y="734" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">RIO GRANDE</text>
                 <text x="412" y="748" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" filter="url(#cityLabelHalo)">DO SUL</text>
               </g>
 
-              <!-- Camada dinâmica de estados e rótulos -->
               <g id="brazilCitiesLayer"></g>
             </svg>
             <p class="mt-2 text-[11px] text-slate-400 text-center">
@@ -574,50 +537,20 @@
       </div>
     </section>
 
-    <!-- ABA 5: FONTES E EXPLICAÇÃO DOS CÁLCULOS -->
+    <!-- ABA 6: FONTES E EXPLICAÇÃO DOS CÁLCULOS -->
     <section id="panel-fontes" class="tab-panel hidden space-y-6">
       <article class="bg-slate-900 border border-emerald-800/50 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base sm:text-lg font-bold text-white">0. O que são PG 76-22 e PG 76-28, do que são feitos e qual a diferença?</h3>
+        <h3 class="text-base sm:text-lg font-bold text-white">0. O que são CAP 76-28 e CAP 50-70</h3>
         <div class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
           <p>
-            <strong class="text-cyan-300">O que é PG:</strong> é a sigla de <em>Performance Grade</em> (Grau de Desempenho). Funciona como uma etiqueta de temperatura do asfalto: o <strong>76</strong> mostra que ele foi pensado para aguentar até 76 °C sem deformar fácil no calor, e o <strong>-22</strong> ou <strong>-28</strong> mostra até quanto de frio ele aguenta antes de ficar duro e quebrar fácil.
+            <strong class="text-emerald-300">O que é o CAP 50-70:</strong> é um <strong class="text-white">Cimento Asfáltico de Petróleo (CAP)</strong> convencional classificado por penetração na faixa de <code class="text-amber-300">50 a 70</code> décimos de milímetro (0,1 mm) a 25 °C (100 g, 5 s). Para o CAP 50-70, foi utilizada a viscosidade indicada pela <strong class="text-white">Greca Asfaltos</strong> conforme a tabela de especificação (274,00 cP a 135 °C; 112,00 cP a 150 °C; 171,00 cP a 177 °C — ponto médio da faixa 57 a 285 cP; ponto de amolecimento mín. de 46,00 °C).
           </p>
           <p>
-            <strong class="text-emerald-300">Do que são feitos:</strong> a base é o <strong class="text-white">CAP</strong> (asfalto derivado do petróleo), misturado com polímeros — principalmente o <strong class="text-amber-300">SBS (Estireno-Butadieno-Estireno)</strong>, que é como uma "borracha plástica" especial. A parte de estireno dá firmeza no calor e a parte de butadieno dá elasticidade e flexibilidade no frio.
+            <strong class="text-cyan-300">O que é o CAP 76-28:</strong> é um ligante asfáltico de desempenho na faixa <code class="text-amber-300">76</code> a quente e <code class="text-amber-300">-28 °C</code> a frio (associado a modificação polimérica/elastômero para maior resistência térmica e elasticidade), cujo ensaio de viscosidade foi feito pela <strong class="text-white">UFSM</strong> (1.904,33 cP a 135 °C; 875,00 cP a 150 °C; 312,50 cP a 177 °C; ponto de amolecimento de 70,50 °C; retorno elástico de 79,00%; penetração estimada de referência de 38,00).
           </p>
           <p>
-            <strong class="text-amber-300">Diferença entre PG 76-22 e PG 76-28:</strong> os dois aguentam até 76 °C no calor, mas o <strong class="text-cyan-300">PG 76-28</strong> aguenta 6 °C a mais de frio (-28 °C contra -22 °C). Por ter uma formulação mais reforçada para esse frio extra, ele também é mais viscoso (1904,33 cP contra 1491,33 cP a 135 °C), amolece mais tarde (70,50 °C contra 68,40 °C) e tem penetração menor (38,00 contra 42,00).
+            <strong class="text-amber-300">Ordem das proporções:</strong> em todas as misturas (<strong class="text-white">50/50</strong>, <strong class="text-white">60/40</strong>, <strong class="text-white">70/30</strong> e <strong class="text-white">80/20</strong>), o primeiro número corresponde a <strong class="text-white">CAP 76-28</strong> (<code class="text-emerald-300">w₁</code>) e o segundo a <strong class="text-white">CAP 50-70</strong> (<code class="text-emerald-300">w₂</code>) — por exemplo, <strong class="text-white">80/20 = 80% CAP 76-28 + 20% CAP 50-70</strong>.
           </p>
-        </div>
-      </article>
-
-      <article class="bg-slate-900 border border-amber-700/40 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base sm:text-lg font-bold text-white">Por que isso acontece nos ensaios? (Explicação Simples)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-amber-300">Por que o PG 76-28 tem penetração menor (38,00 vs. 42,00), amolecimento maior (70,50 °C vs. 68,40 °C) e retorno elástico maior (79,00% vs. 78,00%)?</div>
-            <p>
-              Para o ligante não trincar a <strong>-28 °C</strong> e ainda segurar bem as cargas, ele ganha uma rede polimérica (como o <strong>SBS</strong>) mais estruturada. Essa rede deixa o material mais "amarrado" e resistente: por isso a agulha afunda menos a 25 °C (penetração menor), é preciso esquentar mais para o asfalto amolecer e ele consegue puxar de volta um pouco mais após esticar.
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-sky-300">Por que no 50/50 (40,00) a agulha penetra mais do que no 80/20 (38,80) — e mais no PG 76-22 (42,00) do que no PG 76-28 (38,00)?</div>
-            <p>
-              Pense na agulha como tentando furar uma gelatina mais firme ou mais macia: quanto maior a resistência do material (caso do <strong>PG 76-28</strong> puro e da mistura <strong>80/20</strong>, com 80% de PG 76-28), menos a agulha consegue afundar em 5 segundos. Já o <strong>PG 76-22</strong> puro e o <strong>50/50</strong> oferecem menos resistência, então a agulha entra mais.
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-emerald-300">Por que a viscosidade sobe do 50/50 para o 80/20, mas cai quando a temperatura aumenta (135 °C → 177 °C)?</div>
-            <p>
-              Subir de <strong>50/50</strong> para <strong>80/20</strong> aumenta a parte de <strong>PG 76-28</strong>, que tem mais resistência interna ao movimento (por causa do polímero/estrutura), deixando o asfalto mais "grosso" (viscosidade maior). Já quando você <strong>aumenta a temperatura</strong> de 135 °C para 177 °C, o calor solta as moléculas e amolece o polímero, fazendo o asfalto ficar bem mais ralo (viscosidade cai).
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <div class="font-bold text-purple-300">Por que o ponto de amolecimento do 80/20 (70,08 °C) é maior que o do 50/50 (69,45 °C) e o que acontece na Recuperação Elástica?</div>
-            <p>
-              Como o <strong>80/20</strong> tem mais <strong>PG 76-28</strong> (80% contra 50%), a estrutura aguenta mais calor antes de perder firmeza e deixar a bola passar pelo anel — por isso amolece a <strong>70,08 °C</strong> contra <strong>69,45 °C</strong> do <strong>50/50</strong>. Na <strong>Recuperação Elástica</strong>, o material é esticado até romper/cortar e depois encolhe de volta na porcentagem indicada (cerca de 78,50% no 50/50 até 78,80% no 80/20), ficando só uma pequena marca permanente.
-            </p>
-          </div>
         </div>
       </article>
 
@@ -626,13 +559,10 @@
           <h3 class="text-base sm:text-lg font-bold text-white">1. Bases de Referência e Fontes do Estudo</h3>
           <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
             <li>
-              <strong class="text-white">Viscosidades das bases PG 76-28 e PG 76-22 (Fonte: UFSM):</strong> valores de viscosidade rotacional Brookfield obtidos a partir de ensaios da <strong class="text-cyan-300">UFSM (Universidade Federal de Santa Maria)</strong>.
+              <strong class="text-white">CAP 50-70 (Viscosidade indicada pela Greca Asfaltos · Tabela):</strong> Brookfield a 135 °C = <code>274,00 cP</code> (máx.); 150 °C = <code>112,00 cP</code> (máx.); 177 °C = <code>171,00 cP</code> (ponto médio da faixa 57 a 285 cP máx.); ponto de amolecimento mín. = <code>46,00 °C</code>; penetração = <code>50 a 70</code> (média de referência <code>60,00 (0,1 mm)</code>); retorno elástico de referência = <code>78,00%</code>.
             </li>
             <li>
-              <strong class="text-white">Dados base PG 76-22 (UFSM):</strong> Brookfield a 135 °C = <code>1491,33 cP</code>; 150 °C = <code>741,67 cP</code>; 177 °C = <code>291,67 cP</code>; ponto de amolecimento = <code>68,40 °C</code>; retorno elástico = <code>78,00%</code>; penetração estimada de referência = <code>42,00 (0,1 mm)</code>.
-            </li>
-            <li>
-              <strong class="text-white">Dados base PG 76-28 (UFSM):</strong> Brookfield a 135 °C = <code>1904,33 cP</code>; 150 °C = <code>875,00 cP</code>; 177 °C = <code>312,50 cP</code>; ponto de amolecimento = <code>70,50 °C</code>; retorno elástico = <code>79,00%</code>; penetração estimada de referência = <code>38,00 (0,1 mm)</code>.
+              <strong class="text-white">CAP 76-28 (Ensaio de viscosidade feito pela UFSM):</strong> Brookfield a 135 °C = <code>1.904,33 cP</code>; 150 °C = <code>875,00 cP</code>; 177 °C = <code>312,50 cP</code>; ponto de amolecimento = <code>70,50 °C</code>; retorno elástico = <code>79,00%</code>; penetração estimada de referência = <code>38,00 (0,1 mm)</code>.
             </li>
           </ul>
         </article>
@@ -641,13 +571,13 @@
           <h3 class="text-base sm:text-lg font-bold text-white">2. Como Cada Cálculo Foi Feito</h3>
           <div class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
             <p>
-              <strong>Média ponderada para as misturas (50/50, 60/40, 70/30 e 80/20):</strong> seja <code class="text-emerald-300">w₁</code> a fração de <strong>PG 76-28</strong> (0,50; 0,60; 0,70; 0,80) e <code class="text-emerald-300">w₂ = 1 - w₁</code> a fração de <strong>PG 76-22</strong>:
+              <strong>Média ponderada para as misturas (50/50, 60/40, 70/30 e 80/20):</strong> seja <code class="text-emerald-300">w₁</code> a fração de <strong>CAP 76-28</strong> (0,50; 0,60; 0,70; 0,80) e <code class="text-emerald-300">w₂ = 1 - w₁</code> a fração de <strong>CAP 50-70</strong> (ex.: na <strong>80/20</strong>, <code class="text-emerald-300">w₁ = 0,80</code> e <code class="text-emerald-300">w₂ = 0,20</code>):
             </p>
             <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-amber-200">
-              Valor_mistura = w₁ · Valor_(PG 76-28) + w₂ · Valor_(PG 76-22)
+              Valor_mistura = w₁ · Valor_(CAP 76-28) + w₂ · Valor_(CAP 50-70)
             </div>
             <p>
-              <strong>Exemplo — Mistura 60/40 (w₁ = 0,60; w₂ = 0,40):</strong> Brookfield 135 °C = <code>1739,13 cP</code>; 150 °C = <code>821,67 cP</code>; 177 °C = <code>304,17 cP</code>; ponto de amolecimento = <code>69,66 °C</code>; retorno elástico = <code>78,60%</code>; penetração estimada = <code>39,60 (0,1 mm)</code>.
+              <strong>Exemplo — Mistura 60/40 (w₁ = 0,60 de CAP 76-28; w₂ = 0,40 de CAP 50-70):</strong> Brookfield 135 °C = <code>1.250,20 cP</code>; 150 °C = <code>569,80 cP</code>; 177 °C = <code>255,90 cP</code>; ponto de amolecimento = <code>60,70 °C</code>; retorno elástico = <code>78,60%</code>; penetração estimada = <code>46,80 (0,1 mm)</code>.
             </p>
           </div>
         </article>
@@ -658,13 +588,10 @@
           <h3 class="text-base sm:text-lg font-bold text-white">3. Diferença de Viscosidade: ASTM D2493 vs. Arrhenius</h3>
           <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
             <li>
-              <strong class="text-cyan-300">ASTM D2493 (duplo-logarítmico):</strong> ajusta uma reta entre <code class="text-white">log₁₀(log₁₀ η)</code> e <code class="text-white">log₁₀(T_K)</code>, padrão clássico em engenharia asfáltica para acompanhar a queda não linear da viscosidade com a temperatura.
+              <strong class="text-cyan-300">ASTM D2493 (duplo-logarítmico):</strong> ajusta uma reta entre <code class="text-white">log₁₀(log₁₀ η)</code> e <code class="text-white">log₁₀(T_K)</code>, acompanhando a queda não linear da viscosidade com a temperatura.
             </li>
             <li>
-              <strong class="text-amber-300">Arrhenius (exponencial em 1/T_K):</strong> ajusta uma reta entre <code class="text-white">ln(η)</code> e <code class="text-white">1 / T_K</code>, associando a variação térmica à energia de ativação (<code class="text-white">E_a</code>) do fluxo.
-            </li>
-            <li>
-              <strong class="text-emerald-300">Diferença prática:</strong> ambos diminuem a viscosidade quando a temperatura sobe, mas diferem levemente na curvatura quando a temperatura alvo se afasta dos pontos ensaiados (135 °C, 150 °C e 177 °C).
+              <strong class="text-amber-300">Arrhenius (exponencial em 1/T_K):</strong> ajusta uma reta entre <code class="text-white">ln(η)</code> e <code class="text-white">1 / T_K</code>, associando a variação térmica à energia de ativação do fluxo.
             </li>
           </ul>
         </article>
@@ -672,16 +599,10 @@
         <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
           <h3 class="text-base sm:text-lg font-bold text-white">4. O que Significa Cada Sigla</h3>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
-            <li><strong class="text-cyan-300">PG:</strong> <em>Performance Grade</em> (Grau de Desempenho).</li>
             <li><strong class="text-emerald-300">CAP:</strong> Cimento Asfáltico de Petróleo.</li>
-            <li><strong class="text-amber-300">SBS:</strong> Estireno-Butadieno-Estireno (copolímero elastomérico modificador).</li>
             <li><strong class="text-white">cP:</strong> centipoise (<code class="text-slate-200">1 cP = 1 mPa·s</code>).</li>
+            <li><strong class="text-cyan-300">w₁ e w₂:</strong> frações mássicas de CAP 76-28 e CAP 50-70.</li>
             <li><strong class="text-white">ASTM:</strong> <em>American Society for Testing and Materials</em> (norma ASTM D2493).</li>
-            <li><strong class="text-cyan-300">UFSM:</strong> Universidade Federal de Santa Maria.</li>
-            <li><strong class="text-amber-300">w₁ e w₂:</strong> frações mássicas de PG 76-28 e PG 76-22.</li>
-            <li><strong class="text-white">T_K e T_°C:</strong> temperatura em Kelvin (<code class="text-slate-200">T_°C + 273,15</code>) e graus Celsius.</li>
-            <li><strong class="text-white">E_a e R:</strong> energia de ativação e constante universal dos gases (Arrhenius).</li>
-            <li><strong class="text-white">GIF:</strong> referência visual às animações contínuas em loop.</li>
           </ul>
         </article>
       </div>
@@ -689,10 +610,9 @@
       <article class="bg-emerald-950/35 border border-emerald-700/50 rounded-2xl p-5 space-y-2.5">
         <h3 class="text-base sm:text-lg font-bold text-emerald-200">5. Conclusão Geral do Estudo</h3>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          Em resumo: quanto mais <strong>PG 76-28</strong> entra na mistura (de <strong>50/50</strong> até <strong>80/20</strong>), maior fica a viscosidade, maior o ponto de amolecimento, maior a recuperação elástica e menor a penetração da agulha (por conta da estrutura polimérica, como o <strong>SBS</strong>, pensada para alcançar -28 °C). A mistura <strong>60/40</strong> é o equilíbrio mais seguro para uso geral, <strong>70/30</strong> e <strong>80/20</strong> são melhores para o calor, e <strong>50/50</strong> ou <strong>60/40</strong> ajudam a manter mais fluidez no frio — sempre controlando bem a temperatura na obra.
+          Em resumo: quanto maior a fração de <strong>CAP 76-28</strong> (ensaio de viscosidade feito pela <strong>UFSM</strong>) na mistura (de <strong>50/50</strong> até <strong>80/20</strong>, onde <strong>80/20 = 80% CAP 76-28 + 20% CAP 50-70</strong>), maior a viscosidade Brookfield e o ponto de amolecimento em relação ao <strong>CAP 50-70</strong> (com viscosidade indicada pela <strong>Greca Asfaltos</strong>).
         </p>
 
-        <!-- Representação visual animada (tipo GIF) também na conclusão da aba de fontes -->
         <div class="pt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-950/90 border border-rose-800/50 rounded-xl p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -713,25 +633,115 @@
       </article>
     </section>
 
+    <!-- ABA 7: NOTÍCIA (CALOR E ASFALTO) -->
+    <section id="panel-noticia" class="tab-panel hidden space-y-6">
+      <article class="relative overflow-hidden bg-slate-900/95 border border-amber-500/30 rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <span>🌡️</span> Calor Extremo · Impacto em Pavimentos
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+              Notícias sobre Calor e Amolecimento do Asfalto
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-3xl">
+              Relatos reais de altas temperaturas comprometendo superfícies asfálticas — na Alemanha e no Ceará — e como isso se conecta à viscosidade e ao ponto de amolecimento das misturas de <strong class="text-emerald-300">CAP 76-28</strong> e <strong class="text-cyan-300">CAP 50-70</strong>.
+            </p>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+            <div class="text-slate-400 uppercase tracking-wider text-[10px] font-semibold">Referência de Amolecimento</div>
+            <div class="font-bold text-cyan-300">CAP 50-70 (Greca): mín. 46,00 °C</div>
+            <div class="font-bold text-emerald-300">CAP 76-28 (UFSM): 70,50 °C</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300">
+                  Alemanha · 30/06/2026
+                </span>
+                <span class="text-[11px] text-slate-500 font-medium">G1 Meio Ambiente</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">
+                Calor derrete asfalto e obstrui trilhos de bonde na Alemanha
+              </h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                O calor intenso amoleceu o pavimento a ponto de interferir na operação dos trilhos de bonde, ilustrando como picos térmicos reduzem a consistência do ligante e favorecem o escoamento/deformação superficial.
+              </p>
+            </div>
+            <a href="https://g1.globo.com/meio-ambiente/noticia/2026/06/30/calor-derrete-asfalto-e-obstrui-trilhos-de-bonde-na-alemanha.ghtml" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500/15 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-cyan-300 hover:text-amber-200 transition">
+              <span class="truncate">https://g1.globo.com/meio-ambiente/noticia/2026/06/30/calor-derrete-asfalto-e-obstrui-trilhos-de-bonde-na-alemanha.ghtml</span>
+              <span class="shrink-0 text-amber-300">Abrir ↗</span>
+            </a>
+          </div>
+
+          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300">
+                  Ceará · 31/08/2023
+                </span>
+                <span class="text-[11px] text-slate-500 font-medium">G1 Ceará</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">
+                Calor amolece o asfalto em cidade no Ceará
+              </h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Episódio de calor forte no Nordeste brasileiro que evidencia a importância de escolher ligantes com maior resistência a altas temperaturas — como misturas com maior fração de <strong class="text-white">CAP 76-28</strong> (UFSM) em relação ao <strong class="text-white">CAP 50-70</strong> (Greca Asfaltos).
+              </p>
+            </div>
+            <a href="https://g1.globo.com/ce/ceara/noticia/2023/08/31/calor-derrete-ate-o-asfalto-em-cidade-no-ceara-fotos.ghtml" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500/15 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-cyan-300 hover:text-amber-200 transition">
+              <span class="truncate">https://g1.globo.com/ce/ceara/noticia/2023/08/31/calor-derrete-ate-o-asfalto-em-cidade-no-ceara-fotos.ghtml</span>
+              <span class="shrink-0 text-amber-300">Abrir ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div class="bg-slate-950/75 border border-rose-500/25 rounded-2xl p-4 sm:p-5 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-rose-300">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span>Conexão com Viscosidade e Ponto de Amolecimento</span>
+            </div>
+            <p>
+              Quando a temperatura sobe, a viscosidade do ligante asfáltico cai e ele perde rigidez. Se o ponto de amolecimento do ligante é baixo — como no <strong class="text-white">CAP 50-70</strong> (mín. 46,00 °C na tabela da Greca Asfaltos) — ou se a mistura tem menor fração de <strong class="text-white">CAP 76-28</strong> (ensaio de viscosidade feito pela UFSM, ponto de amolecimento de 70,50 °C), o material amolece e escoa mais facilmente sob calor intenso.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/75 border border-emerald-500/25 rounded-2xl p-4 sm:p-5 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Relação com as Proporções 50/50 a 80/20</span>
+            </div>
+            <p>
+              Na ordem <code class="text-emerald-300">CAP 76-28 / CAP 50-70</code> (com <strong class="text-white">80/20 = 80% CAP 76-28 + 20% CAP 50-70</strong>), o ponto de amolecimento calculado sobe de <strong class="text-white">58,25 °C</strong> (50/50) para <strong class="text-white">65,60 °C</strong> (80/20), enquanto a viscosidade a 135 °C aumenta de <strong class="text-white">1.089,17 cP</strong> para <strong class="text-white">1.578,26 cP</strong>, equilibrando resistência a altas temperaturas e trabalhabilidade.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
   </div>
 
   <script>
-    // Bases de referência (viscosidades Brookfield da UFSM)
+    // Bases de referência: CAP 50-70 (viscosidade indicada pela Greca Asfaltos conforme tabela) e CAP 76-28 (ensaio de viscosidade feito pela UFSM)
     const PG_BASES = {
       pg22: {
         id: 'pg22',
-        name: 'PG 76-22 (Base)',
+        name: 'CAP 50-70 (Greca Asfaltos)',
         w28: 0,
-        penEst: 42.0,
-        softening: 68.4,
+        penEst: 60.0,
+        softening: 46.0,
         elastic: 78.0,
-        v135: 1491.33,
-        v150: 741.67,
-        v177: 291.67
+        v135: 274.0,
+        v150: 112.0,
+        v177: 171.0
       },
       pg28: {
         id: 'pg28',
-        name: 'PG 76-28 (Base)',
+        name: 'CAP 76-28 (UFSM)',
         w28: 1,
         penEst: 38.0,
         softening: 70.5,
@@ -784,36 +794,34 @@
     }
 
     function setScenario(mode) {
+      const m50 = MIXES[0];
+      const m60 = MIXES[1];
+      const m80 = MIXES[3];
+
       const configs = {
         equilibrio: {
           btnId: 'btn-equilibrio',
           tag: 'Recomendação Geral · Equilíbrio',
-          title: 'Proporção ideal: 60/40 (60% PG 76-28 + 40% PG 76-22)',
-          desc: 'Equilibra viscosidade Brookfield (1739,13 cP a 135 °C, 821,67 cP a 150 °C e 304,17 cP a 177 °C), ponto de amolecimento (69,66 °C) e retorno elástico (78,60%), evitando excesso de consistência ou perda de resistência a quente.',
+          title: 'Proporção ideal: 60/40 (60% CAP 76-28 + 40% CAP 50-70)',
+          desc: `Equilibra viscosidade Brookfield (${formatPt(m60.v135)} cP a 135 °C, ${formatPt(m60.v150)} cP a 150 °C e ${formatPt(m60.v177)} cP a 177 °C), ponto de amolecimento (${formatPt(m60.softening)} °C) e retorno elástico (${formatPt(m60.elastic)}%), com CAP 50-70 da Greca Asfaltos e CAP 76-28 da UFSM.`,
           metricsTitle: 'Viscosidade 60/40',
-          v135: '135 °C: 1739,13 cP',
-          v150: '150 °C: 821,67 cP',
-          v177: '177 °C: 304,17 cP'
+          sample: m60
         },
         quente: {
           btnId: 'btn-quente',
           tag: 'Regiões Quentes · Maior Resistência Térmica',
-          title: 'Ideal para regiões quentes: 70/30 ou 80/20',
-          desc: 'Maior fração de PG 76-28 aumenta a viscosidade (até 1821,73 cP a 135 °C e 848,33 cP a 150 °C na 80/20), eleva o ponto de amolecimento (69,87 °C / 70,08 °C) e reforça a resistência contra deformação permanente e trilha de roda no calor.',
+          title: 'Ideal para regiões quentes: 70/30 ou 80/20 (80% CAP 76-28 + 20% CAP 50-70)',
+          desc: `Maior fração de CAP 76-28 eleva a viscosidade (${formatPt(m80.v135)} cP a 135 °C e ${formatPt(m80.v150)} cP a 150 °C na 80/20) e o ponto de amolecimento (${formatPt(m80.softening)} °C na 80/20), reforçando a resistência a quente.`,
           metricsTitle: 'Viscosidade 80/20 (Quente)',
-          v135: '135 °C: 1821,73 cP',
-          v150: '150 °C: 848,33 cP',
-          v177: '177 °C: 308,33 cP'
+          sample: m80
         },
         frio: {
           btnId: 'btn-frio',
-          tag: 'Regiões Frias · Maior Trabalhabilidade',
+          tag: 'Regiões Frias · Menor Consistência Relativa',
           title: 'Ideal para regiões frias: 50/50 ou 60/40',
-          desc: 'Maior fração relativa de PG 76-22 reduz a viscosidade dentro do grupo de misturas (1697,83 cP a 135 °C e 808,34 cP a 150 °C na 50/50), evita rigidez excessiva e favorece fluidez; a 60/40 mantém equilíbrio com recuperação elástica.',
+          desc: `Menor fração relativa de CAP 76-28 reduz a viscosidade a 135 °C entre as misturas (${formatPt(m50.v135)} cP e ${formatPt(m50.v150)} cP a 150 °C na 50/50), evitando excesso de consistência.`,
           metricsTitle: 'Viscosidade 50/50 (Frio)',
-          v135: '135 °C: 1697,83 cP',
-          v150: '150 °C: 808,34 cP',
-          v177: '177 °C: 302,09 cP'
+          sample: m50
         }
       };
 
@@ -831,9 +839,9 @@
       document.getElementById('scenarioDesc').textContent = cfg.desc;
       document.getElementById('scenarioMetrics').innerHTML = `
         <div class="text-[11px] uppercase tracking-wider text-slate-400">${cfg.metricsTitle}</div>
-        <div class="mt-1 text-sm font-semibold text-emerald-300">${cfg.v135}</div>
-        <div class="text-sm font-semibold text-cyan-300">${cfg.v150}</div>
-        <div class="text-sm font-semibold text-amber-300">${cfg.v177}</div>
+        <div class="mt-1 text-sm font-semibold text-emerald-300">135 °C: ${formatPt(cfg.sample.v135)} cP</div>
+        <div class="text-sm font-semibold text-cyan-300">150 °C: ${formatPt(cfg.sample.v150)} cP</div>
+        <div class="text-sm font-semibold text-amber-300">177 °C: ${formatPt(cfg.sample.v177)} cP</div>
       `;
     }
 
@@ -922,18 +930,18 @@
       container.innerHTML = MIXES.map((m) => `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-sm sm:text-base">${m.name}</h3>
+            <h3 class="font-bold text-white text-sm sm:text-base">${m.name} (${m.p28}% CAP 76-28 + ${m.p22}% CAP 50-70)</h3>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">
               w₁=${m.w28.toFixed(2)} · w₂=${m.w22.toFixed(2)}
             </span>
           </div>
           <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
-            <li><strong>Penetração est. (bases PG):</strong> ${m.w28.toFixed(2)}×38,0 + ${m.w22.toFixed(2)}×42,0 = <strong>${formatPt(m.penEst)} (0,1 mm)</strong></li>
-            <li><strong>Ponto de amolecimento:</strong> ${m.w28.toFixed(2)}×70,5 + ${m.w22.toFixed(2)}×68,4 = <strong>${formatPt(m.softening)} °C</strong></li>
+            <li><strong>Penetração est. (bases):</strong> ${m.w28.toFixed(2)}×38,0 + ${m.w22.toFixed(2)}×60,0 = <strong>${formatPt(m.penEst)} (0,1 mm)</strong></li>
+            <li><strong>Ponto de amolecimento:</strong> ${m.w28.toFixed(2)}×70,5 + ${m.w22.toFixed(2)}×46,0 = <strong>${formatPt(m.softening)} °C</strong></li>
             <li><strong>Retorno elástico:</strong> ${m.w28.toFixed(2)}×79,0 + ${m.w22.toFixed(2)}×78,0 = <strong>${formatPt(m.elastic)}%</strong></li>
-            <li><strong>Brookfield 135 °C:</strong> ${m.w28.toFixed(2)}×1904,33 + ${m.w22.toFixed(2)}×1491,33 = <strong class="text-emerald-300">${formatPt(m.v135)} cP</strong></li>
-            <li><strong>Brookfield 150 °C:</strong> ${m.w28.toFixed(2)}×875,00 + ${m.w22.toFixed(2)}×741,67 = <strong class="text-cyan-300">${formatPt(m.v150)} cP</strong></li>
-            <li><strong>Brookfield 177 °C:</strong> ${m.w28.toFixed(2)}×312,50 + ${m.w22.toFixed(2)}×291,67 = <strong class="text-amber-300">${formatPt(m.v177)} cP</strong></li>
+            <li><strong>Brookfield 135 °C:</strong> ${m.w28.toFixed(2)}×1904,33 + ${m.w22.toFixed(2)}×274,00 = <strong class="text-emerald-300">${formatPt(m.v135)} cP</strong></li>
+            <li><strong>Brookfield 150 °C:</strong> ${m.w28.toFixed(2)}×875,00 + ${m.w22.toFixed(2)}×112,00 = <strong class="text-cyan-300">${formatPt(m.v150)} cP</strong></li>
+            <li><strong>Brookfield 177 °C:</strong> ${m.w28.toFixed(2)}×312,50 + ${m.w22.toFixed(2)}×171,00 = <strong class="text-amber-300">${formatPt(m.v177)} cP</strong></li>
           </ul>
         </div>
       `).join('');
@@ -949,7 +957,7 @@
             class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               active ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
             }">
-            ${s.id === 'pg22' ? 'PG 76-22' : s.id === 'pg28' ? 'PG 76-28' : s.id}
+            ${s.id === 'pg22' ? 'CAP 50-70' : s.id === 'pg28' ? 'CAP 76-28' : s.id}
           </button>
         `;
       }).join('');
@@ -1103,7 +1111,7 @@
       if (syncCurve) {
         const presetMatch = ALL_SAMPLES.find((s) => Math.round(s.w28 * 100) === p28);
         selectedSample = presetMatch
-          ? { ...presetMatch, name: `${customRatioName} (${presetMatch.id === 'pg22' ? 'PG 76-22' : presetMatch.id === 'pg28' ? 'PG 76-28' : presetMatch.id})` }
+          ? { ...presetMatch, name: `${customRatioName} (${presetMatch.id === 'pg22' ? 'CAP 50-70' : presetMatch.id === 'pg28' ? 'CAP 76-28' : presetMatch.id})` }
           : { ...mix, name: customRatioName };
         renderQuickButtons();
         drawViscChart();
@@ -1171,42 +1179,23 @@
         id: 'norte',
         name: 'Região Norte',
         fillHex: '#facc15',
-        recommended: 'Mistura 70/30 (ou 80/20 em corredores de carga pesada)',
+        recommended: 'Mistura 70/30 (70% CAP 76-28 + 30% CAP 50-70)',
         badgeColor: 'bg-amber-200/90 text-amber-950',
         climate: 'Calor constante e chuvas intensas ao longo do ano.',
-        viscRef: '135 °C: 1.780,43 cP (70/30) · Amolecimento: 69,87 °C',
-        justification: 'Ajuda a manter consistência sob temperaturas elevadas e umidade frequente, reduzindo risco de deformação permanente sem exagerar na viscosidade de usina.',
-        cities: [
-          { name: 'Manaus', uf: 'AM', x: 228, y: 194 },
-          { name: 'Belém', uf: 'PA', x: 408, y: 146 },
-          { name: 'Porto Velho', uf: 'RO', x: 218, y: 260 },
-          { name: 'Rio Branco', uf: 'AC', x: 134, y: 254 },
-          { name: 'Boa Vista', uf: 'RR', x: 268, y: 60 },
-          { name: 'Macapá', uf: 'AP', x: 412, y: 74 },
-          { name: 'Palmas', uf: 'TO', x: 446, y: 242 }
-        ]
+        viscRef: `135 °C: ${formatPt(MIXES[2].v135)} cP (70/30) · Amolecimento: ${formatPt(MIXES[2].softening)} °C`,
+        justification: 'Ajuda a manter consistência sob temperaturas elevadas com base no CAP 76-28 (UFSM) e CAP 50-70 (Greca Asfaltos).',
+        cities: [{ uf: 'AM' }, { uf: 'PA' }, { uf: 'RO' }, { uf: 'AC' }, { uf: 'RR' }, { uf: 'AP' }, { uf: 'TO' }]
       },
       nordeste: {
         id: 'nordeste',
         name: 'Região Nordeste',
         fillHex: '#ef4444',
-        recommended: 'Mistura 80/20 (ou 70/30)',
+        recommended: 'Mistura 80/20 (80% CAP 76-28 + 20% CAP 50-70)',
         badgeColor: 'bg-rose-200/90 text-rose-950',
         climate: 'Altas temperaturas superficiais e forte radiação solar.',
-        viscRef: '135 °C: 1.821,73 cP (80/20) · Amolecimento: 70,08 °C',
-        justification: 'Maior fração de PG 76-28 eleva a resistência térmica e reduz a tendência à deformação e ao trilho de roda sob calor intenso.',
-        cities: [
-          { name: 'São Luís', uf: 'MA', x: 492, y: 158 },
-          { name: 'Teresina', uf: 'PI', x: 522, y: 186 },
-          { name: 'Fortaleza', uf: 'CE', x: 568, y: 162 },
-          { name: 'Natal', uf: 'RN', x: 604, y: 182 },
-          { name: 'João Pessoa', uf: 'PB', x: 606, y: 195 },
-          { name: 'Recife', uf: 'PE', x: 602, y: 205 },
-          { name: 'Maceió', uf: 'AL', x: 598, y: 215 },
-          { name: 'Aracaju', uf: 'SE', x: 588, y: 224 },
-          { name: 'Salvador', uf: 'BA', x: 568, y: 258 },
-          { name: 'Feira de Santana', uf: 'BA', x: 556, y: 250 }
-        ]
+        viscRef: `135 °C: ${formatPt(MIXES[3].v135)} cP (80/20) · Amolecimento: ${formatPt(MIXES[3].softening)} °C`,
+        justification: 'Maior fração de CAP 76-28 (80%) com 20% de CAP 50-70 eleva a consistência e o ponto de amolecimento no calor.',
+        cities: [{ uf: 'MA' }, { uf: 'PI' }, { uf: 'CE' }, { uf: 'RN' }, { uf: 'PB' }, { uf: 'PE' }, { uf: 'AL' }, { uf: 'SE' }, { uf: 'BA' }]
       },
       'centro-oeste': {
         id: 'centro-oeste',
@@ -1215,33 +1204,20 @@
         recommended: 'Mistura 70/30 a 80/20',
         badgeColor: 'bg-orange-200/90 text-orange-950',
         climate: 'Clima quente na maior parte do ano com forte tráfego rodoviário.',
-        viscRef: '135 °C: 1.780,43 a 1.821,73 cP · Retorno: 78,70%–78,80%',
-        justification: 'Aumenta a firmeza em altas temperaturas e favorece a recuperação elástica sob cargas repetidas de veículos pesados.',
-        cities: [
-          { name: 'Cuiabá', uf: 'MT', x: 332, y: 298 },
-          { name: 'Rondonópolis', uf: 'MT', x: 348, y: 312 },
-          { name: 'Goiânia', uf: 'GO', x: 444, y: 318 },
-          { name: 'Brasília', uf: 'DF', x: 458, y: 316 },
-          { name: 'Campo Grande', uf: 'MS', x: 348, y: 362 }
-        ]
+        viscRef: `135 °C: ${formatPt(MIXES[2].v135)} a ${formatPt(MIXES[3].v135)} cP`,
+        justification: 'Aumenta a firmeza em altas temperaturas e favorece a resistência a deformações.',
+        cities: [{ uf: 'MT' }, { uf: 'GO' }, { uf: 'DF' }, { uf: 'MS' }]
       },
       sudeste: {
         id: 'sudeste',
         name: 'Região Sudeste',
         fillHex: '#0ea5e9',
-        recommended: 'Mistura 60/40 (equilíbrio geral; 70/30 em trechos quentes/pesados)',
+        recommended: 'Mistura 60/40 (60% CAP 76-28 + 40% CAP 50-70)',
         badgeColor: 'bg-sky-200/90 text-sky-950',
         climate: 'Variável: dias quentes em áreas urbanas/baixas e noites/serras mais amenas.',
-        viscRef: '135 °C: 1.739,13 cP (60/40) · Amolecimento: 69,66 °C',
-        justification: 'Oferece o melhor meio-termo entre resistência ao calor, recuperação elástica (78,60%) e trabalhabilidade na usinagem e compactação.',
-        cities: [
-          { name: 'Belo Horizonte', uf: 'MG', x: 516, y: 352 },
-          { name: 'Uberlândia', uf: 'MG', x: 482, y: 344 },
-          { name: 'Vitória', uf: 'ES', x: 566, y: 344 },
-          { name: 'Rio de Janeiro', uf: 'RJ', x: 544, y: 372 },
-          { name: 'São Paulo', uf: 'SP', x: 478, y: 388 },
-          { name: 'Campinas', uf: 'SP', x: 472, y: 378 }
-        ]
+        viscRef: `135 °C: ${formatPt(MIXES[1].v135)} cP (60/40) · Amolecimento: ${formatPt(MIXES[1].softening)} °C`,
+        justification: 'Oferece equilíbrio intermediário entre viscosidade, amolecimento e trabalhabilidade.',
+        cities: [{ uf: 'MG' }, { uf: 'ES' }, { uf: 'RJ' }, { uf: 'SP' }]
       },
       sul: {
         id: 'sul',
@@ -1249,23 +1225,14 @@
         fillHex: '#22c55e',
         recommended: 'Mistura 50/50 ou 60/40',
         badgeColor: 'bg-emerald-200/90 text-emerald-950',
-        climate: 'Amplitude térmica maior, com invernos mais frios e geadas pontuais.',
-        viscRef: '135 °C: 1.697,83 cP (50/50) · Penetração est.: 40,00 (0,1 mm)',
-        justification: 'Evita excesso de rigidez em baixas temperaturas, mantendo melhor fluidez relativa e flexibilidade em comparação às misturas mais carregadas no frio.',
-        cities: [
-          { name: 'Curitiba', uf: 'PR', x: 416, y: 414 },
-          { name: 'Londrina', uf: 'PR', x: 396, y: 400 },
-          { name: 'Florianópolis', uf: 'SC', x: 432, y: 434 },
-          { name: 'Criciúma', uf: 'SC', x: 422, y: 440 },
-          { name: 'Joinville', uf: 'SC', x: 428, y: 428 },
-          { name: 'Porto Alegre', uf: 'RS', x: 404, y: 488 },
-          { name: 'Caxias do Sul', uf: 'RS', x: 396, y: 456 }
-        ]
+        climate: 'Amplitude térmica maior, com invernos mais frios.',
+        viscRef: `135 °C: ${formatPt(MIXES[0].v135)} cP (50/50) · Penetração est.: ${formatPt(MIXES[0].penEst)} (0,1 mm)`,
+        justification: 'Menor viscosidade relativa a 135 °C entre as misturas (1.089,17 cP na 50/50), evitando excesso de consistência.',
+        cities: [{ uf: 'PR' }, { uf: 'SC' }, { uf: 'RS' }]
       }
     };
 
     let selectedBrazilRegionId = 'sul';
-    let brazilCityFilterText = '';
 
     function selectBrazilRegion(regionId) {
       if (BRAZIL_REGIONS[regionId]) {
@@ -1299,9 +1266,7 @@
         });
       });
 
-      // Mantém a camada limpa sem rótulos de municípios, exibindo apenas os nomes dos estados
       citiesLayer.innerHTML = '';
-
       const statesList = Array.from(new Set(active.cities.map((c) => c.uf))).join(', ');
 
       detailEl.innerHTML = `
@@ -1460,7 +1425,7 @@
       const cycleSec = 7.0;
       const t = ((simSec % cycleSec) + cycleSec) % cycleSec;
       const progress = t / cycleSec;
-      const tempNow = 45 + progress * 30;
+      const tempNow = 40 + progress * 35;
 
       ctx.fillStyle = '#fbbf24';
       ctx.font = 'bold 12px Inter, sans-serif';
@@ -1486,8 +1451,8 @@
       ALL_SAMPLES.forEach((m, idx) => {
         const cx = 16 + laneW * (idx + 0.5);
         const col = colors[idx % colors.length];
-        const shortLabel = m.id === 'pg22' ? '76-22' : m.id === 'pg28' ? '76-28' : m.id;
-        const targetFactor = Math.max(0.55, Math.min(0.95, (m.softening - 67.5) / 4.0));
+        const shortLabel = m.id === 'pg22' ? '50-70' : m.id === 'pg28' ? '76-28' : m.id;
+        const targetFactor = Math.max(0.45, Math.min(0.95, (m.softening - 44.0) / 28.0));
         const targetDropY = ringTopY + maxDropPx * targetFactor;
         const localFrac = Math.max(0, Math.min(1, progress / Math.max(0.35, targetFactor)));
         const eased = localFrac * localFrac * (3 - 2 * localFrac);
@@ -1577,13 +1542,13 @@
       const laneW = Math.max(150, w - leftMargin - rightMargin) / ALL_SAMPLES.length;
       const cupTop = 64;
       const cupH = h - cupTop - 32;
-      const maxPenScale = 44;
+      const maxPenScale = 64;
       const colors = ['#94a3b8', '#38bdf8', '#34d399', '#fbbf24', '#fb7185', '#c084fc'];
 
       ALL_SAMPLES.forEach((m, idx) => {
         const cx = leftMargin + laneW * (idx + 0.5);
         const col = colors[idx % colors.length];
-        const shortLabel = m.id === 'pg22' ? '76-22' : m.id === 'pg28' ? '76-28' : m.id;
+        const shortLabel = m.id === 'pg22' ? '50-70' : m.id === 'pg28' ? '76-28' : m.id;
         const cupW = Math.min(44, laneW * 0.72);
         const cupX = cx - cupW * 0.5;
 
@@ -1686,7 +1651,7 @@
       ALL_SAMPLES.forEach((m, idx) => {
         const yCenter = rowTop + rowH * (idx + 0.5);
         const col = colors[idx % colors.length];
-        const shortLabel = m.id === 'pg22' ? '76-22' : m.id === 'pg28' ? '76-28' : m.id;
+        const shortLabel = m.id === 'pg22' ? '50-70' : m.id === 'pg28' ? '76-28' : m.id;
         const recFrac = m.elastic / 100;
         const permFrac = 1 - recFrac;
 
@@ -1763,7 +1728,7 @@
           <div class="flex items-center justify-between">
             <span class="font-bold text-white text-sm">Proporção ${m.id}</span>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 text-emerald-300">
-              ${m.p28}% 76-28 / ${m.p22}% 76-22
+              ${m.p28}% 76-28 / ${m.p22}% 50-70
             </span>
           </div>
           <canvas id="ratioAnim-${m.p28}${m.p22}" class="w-full h-36 rounded-lg bg-slate-900/80 block"></canvas>
@@ -1780,13 +1745,13 @@
         if (!tagEl) return;
         if (m.id === '80/20') {
           tagEl.className = 'text-[11px] font-bold text-rose-300';
-          tagEl.textContent = 'Mais viscosa entre as misturas (fluxo mais lento)';
+          tagEl.textContent = '80% CAP 76-28 + 20% CAP 50-70 · Mais viscosa entre as misturas';
         } else if (m.id === '50/50') {
           tagEl.className = 'text-[11px] font-bold text-sky-300';
-          tagEl.textContent = 'Menos viscosa entre as misturas (fluxo mais rápido)';
+          tagEl.textContent = '50% CAP 76-28 + 50% CAP 50-70 · Menos viscosa entre as misturas';
         } else {
           tagEl.className = 'text-[11px] font-semibold text-emerald-300';
-          tagEl.textContent = 'Viscosidade intermediária';
+          tagEl.textContent = `${m.p28}% CAP 76-28 + ${m.p22}% CAP 50-70 · Viscosidade intermediária`;
         }
       });
     }
@@ -1845,7 +1810,6 @@
       ctx.fillRect(cx - halfSpan, cy - 4, halfSpan * 2, 8);
     }
 
-    // Animação em loop (tipo GIF) para clima quente: compara 50/50 vs 80/20 em corte transversal
     function drawConclusionHotLoop(ctx, w, h, tSec) {
       ctx.clearRect(0, 0, w, h);
 
@@ -1906,7 +1870,6 @@
         ctx.fillStyle = 'rgba(100, 116, 139, 0.25)';
         ctx.fillRect(lane.x0, baseRoadY, lw, h - 18 - baseRoadY);
 
-        // Linha de referência do nível original do pavimento
         ctx.save();
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
         ctx.lineWidth = 1;
@@ -1917,7 +1880,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Trilho de roda em AMARELO: o que SOBE acima do nível do pavimento nas laterais
         const rutLeftX = lane.x0 + lw * 0.28;
         const rutRightX = lane.x0 + lw * 0.72;
         const crestLeftX = lane.x0 + lw * 0.16;
@@ -1933,7 +1895,6 @@
         ctx.quadraticCurveTo(crestRightX, crestTopY, lane.x1 - 4, baseRoadY);
         ctx.stroke();
 
-        // Deformação em VERMELHO: o que ABAIXA abaixo do nível do pavimento
         const defPeakY = baseRoadY + dip * 1.45;
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 2.6;
@@ -1942,7 +1903,6 @@
         ctx.quadraticCurveTo(cx, defPeakY, rutRightX, baseRoadY);
         ctx.stroke();
 
-        // Indicadores de deformação (vermelho) e trilho de roda (amarelo)
         ctx.font = 'bold 10px Inter, sans-serif';
         ctx.fillStyle = '#f87171';
         ctx.textAlign = 'left';
@@ -1954,110 +1914,6 @@
       });
     }
 
-    // Animação em loop (tipo GIF) para clima frio: o que sobe é trilho de roda (amarelo) e o que abaixa é deformação (vermelho)
-    function drawConclusionColdLoop(ctx, w, h, tSec) {
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = 'bold 11px Inter, sans-serif';
-      ctx.textAlign = 'right';
-      for (let i = 0; i < 3; i++) {
-        const flakeY = 12 + ((tSec * 22 + i * 11) % 34);
-        ctx.fillText('❄', w - 14 - i * 14, flakeY);
-      }
-
-      const cycle = (Math.sin(tSec * 1.9) + 1) * 0.5;
-      const halfW = w * 0.5;
-      const lanes = [
-        {
-          x0: 14,
-          x1: halfW - 8,
-          label: 'Melhor no frio: 50/50',
-          defLabel: 'Deform.: 6,5x',
-          rutLabel: 'Trilho ↑: 3,8x',
-          maxDip: 6.5,
-          maxHeave: 3.8,
-          color: '#38bdf8',
-          barFrac: 0.78
-        },
-        {
-          x0: halfW + 8,
-          x1: w - 14,
-          label: 'Pior no frio: 80/20',
-          defLabel: 'Deform.: 3,0x',
-          rutLabel: 'Trilho ↑: 1,8x',
-          maxDip: 3.0,
-          maxHeave: 1.8,
-          color: '#c084fc',
-          barFrac: 0.36
-        }
-      ];
-
-      lanes.forEach((lane) => {
-        const lw = lane.x1 - lane.x0;
-        const cx = lane.x0 + lw * 0.5;
-        const baseRoadY = h - 32;
-        const dip = lane.maxDip * cycle;
-        const heave = lane.maxHeave * cycle;
-
-        ctx.fillStyle = lane.color;
-        ctx.font = 'bold 10px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(lane.label, cx, 16);
-
-        ctx.fillStyle = 'rgba(14, 165, 233, 0.12)';
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(lane.x0, 26, lw, h - 44);
-
-        ctx.save();
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        ctx.moveTo(lane.x0 + 6, baseRoadY);
-        ctx.lineTo(lane.x1 - 6, baseRoadY);
-        ctx.stroke();
-        ctx.restore();
-
-        // Trilho de roda em AMARELO: o que SOBE acima do nível do pavimento nas laterais
-        const rutLeftX = lane.x0 + lw * 0.28;
-        const rutRightX = lane.x0 + lw * 0.72;
-        const crestLeftX = lane.x0 + lw * 0.16;
-        const crestRightX = lane.x0 + lw * 0.84;
-        const crestTopY = baseRoadY - heave;
-
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(lane.x0 + 6, baseRoadY);
-        ctx.quadraticCurveTo(crestLeftX, crestTopY, rutLeftX, baseRoadY);
-        ctx.moveTo(rutRightX, baseRoadY);
-        ctx.quadraticCurveTo(crestRightX, crestTopY, lane.x1 - 6, baseRoadY);
-        ctx.stroke();
-
-        // Deformação em VERMELHO: o que ABAIXA abaixo do nível do pavimento
-        const defPeakY = baseRoadY + dip * 1.35;
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(rutLeftX, baseRoadY);
-        ctx.quadraticCurveTo(cx, defPeakY, rutRightX, baseRoadY);
-        ctx.stroke();
-
-        // Indicadores de deformação (vermelho) e trilho de roda (amarelo)
-        ctx.font = 'bold 10px Inter, sans-serif';
-        ctx.fillStyle = '#f87171';
-        ctx.textAlign = 'left';
-        ctx.fillText(lane.defLabel, lane.x0 + 6, h - 6);
-
-        ctx.fillStyle = '#facc15';
-        ctx.textAlign = 'right';
-        ctx.fillText(lane.rutLabel, lane.x1 - 6, h - 6);
-      });
-    }
-
-    // Animação em loop (tipo GIF) para clima frio: o que sobe é trilho de roda (amarelo) e o que abaixa é deformação (vermelho)
     function drawConclusionColdLoop(ctx, w, h, tSec) {
       ctx.clearRect(0, 0, w, h);
 
@@ -2103,7 +1959,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Trilho de roda em AMARELO: o que SOBE acima do nível do pavimento nas laterais
         const rutLeftX = lane.x0 + lw * 0.28;
         const rutRightX = lane.x0 + lw * 0.72;
         const crestLeftX = lane.x0 + lw * 0.16;
@@ -2119,7 +1974,6 @@
         ctx.quadraticCurveTo(crestRightX, crestTopY, lane.x1 - 6, baseRoadY);
         ctx.stroke();
 
-        // Deformação em VERMELHO: o que ABAIXA abaixo do nível do pavimento sob a roda
         const defPeakY = baseRoadY + dip * 1.35;
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 2.4;
